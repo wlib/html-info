@@ -12,10 +12,9 @@ export type ElementsTableData = {
 
 export type AttributesTableData = {
   [attribute: string]: ReadonlyArray<
-    {
+    import("../utils/language").ValueInfo & {
       description: string,
       typeDescription: string,
-      type: string,
       elements: {
         global?: {
           specLink: string
@@ -31,29 +30,4 @@ export type AttributesTableData = {
       }
     }
   >
-}
-
-export type MergedData = {
-  globalAttributes: {
-    [attribute: string]: {
-      specLink: string,
-      description: string,
-      typeDescription: string,
-      type: string
-    }
-  },
-  tagToAttributes: {
-    [element: string]: {
-      specLink: string,
-      description: string,
-      specificAttributes: {
-        [attribute: string]: {
-          specLinks: ReadonlyArray<string>,
-          description: string,
-          typeDescription: string,
-          type: string
-        }
-      }
-    }
-  }
 }

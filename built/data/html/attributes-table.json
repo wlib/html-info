@@ -2,7 +2,7 @@
   "abbr": [
     {
       "description": "Alternative label to use for the header cell when referencing the cell in other contexts",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -31,7 +31,11 @@
     {
       "description": "Character encodings to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "[ASCII case-insensitive](https://infra.spec.whatwg.org/#ascii-case-insensitive) match for \"`UTF-8`\"",
-      "type": "string",
+      "type": "\"UTF-8\" | (string & {})",
+      "keywords": [
+        "UTF-8"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "form": {
@@ -85,7 +89,8 @@
     {
       "description": "Whether to allow the [`iframe`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element)'s contents to use [`requestFullscreen()`](https://fullscreen.spec.whatwg.org/#dom-element-requestfullscreen)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"allowfullscreen\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "iframe": {
@@ -99,7 +104,8 @@
     {
       "description": "Allow the color's alpha component to be set",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"alpha\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "input": {
@@ -112,7 +118,7 @@
   "alt": [
     {
       "description": "Replacement text for use when images are not available",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -131,8 +137,8 @@
   ],
   "as": [
     {
-      "description": "[Potential destination](https://fetch.spec.whatwg.org/#concept-potential-destination) for a preload request (for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`preload`](https://html.spec.whatwg.org/multipage/links.html#link-type-preload)\" and [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`modulepreload`](https://html.spec.whatwg.org/multipage/links.html#link-type-modulepreload)\")",
-      "typeDescription": "[Potential destination](https://fetch.spec.whatwg.org/#concept-potential-destination), for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`preload`](https://html.spec.whatwg.org/multipage/links.html#link-type-preload)\"; [script-like destination](https://fetch.spec.whatwg.org/#request-destination-script-like), for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`modulepreload`](https://html.spec.whatwg.org/multipage/links.html#link-type-modulepreload)\"",
+      "description": "Destination for a preload request (for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`preload`](https://html.spec.whatwg.org/multipage/links.html#link-type-preload)\" and [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`modulepreload`](https://html.spec.whatwg.org/multipage/links.html#link-type-modulepreload)\")",
+      "typeDescription": "[Preload destination](https://html.spec.whatwg.org/multipage/links.html#preload-destination), for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`preload`](https://html.spec.whatwg.org/multipage/links.html#link-type-preload)\"; [module preload destination](https://html.spec.whatwg.org/multipage/links.html#module-preload-destination), for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`modulepreload`](https://html.spec.whatwg.org/multipage/links.html#link-type-modulepreload)\"",
       "type": "string",
       "elements": {
         "byName": {
@@ -147,7 +153,8 @@
     {
       "description": "Execute script when available, without blocking while fetching",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"async\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "script": {
@@ -161,7 +168,16 @@
     {
       "description": "Recommended autocapitalization behavior (for supported input methods)",
       "typeDescription": "\"[`on`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-on)\"; \"[`off`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-off)\"; \"[`none`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-none)\"; \"[`sentences`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-sentences)\"; \"[`words`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-words)\"; \"[`characters`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize-characters)\"",
-      "type": "string",
+      "type": "\"on\" | \"off\" | \"none\" | \"sentences\" | \"words\" | \"characters\" | (string & {})",
+      "keywords": [
+        "on",
+        "off",
+        "none",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-autocapitalize"
@@ -173,7 +189,12 @@
     {
       "description": "Default setting for autofill feature for controls in the form",
       "typeDescription": "\"`on`\"; \"`off`\"",
-      "type": "string",
+      "type": "\"on\" | \"off\" | (string & {})",
+      "keywords": [
+        "on",
+        "off"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "form": {
@@ -184,7 +205,7 @@
     },
     {
       "description": "Hint for form autofill feature",
-      "typeDescription": "[Autofill field](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill-field) name and related tokens*",
+      "typeDescription": "[Autofill field](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill-field) name and related tokens",
       "type": "string",
       "elements": {
         "byName": {
@@ -204,8 +225,14 @@
   "autocorrect": [
     {
       "description": "Recommended autocorrection behavior (for supported input methods)",
-      "typeDescription": "\"[`on`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect-on)\"; \"[`off`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect-off)\"",
-      "type": "string",
+      "typeDescription": "\"[`on`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect-on)\"; \"[`off`](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect-off)\"; the empty string",
+      "type": "\"on\" | \"off\" | \"\" | (string & {})",
+      "keywords": [
+        "on",
+        "off",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect"
@@ -217,7 +244,8 @@
     {
       "description": "Automatically focus the element when the page is loaded",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"autofocus\"",
+      "boolean": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-fe-autofocus"
@@ -229,7 +257,8 @@
     {
       "description": "Hint that the [media resource](https://html.spec.whatwg.org/multipage/media.html#media-resource) can be started automatically when the page is loaded",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"autoplay\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "audio": {
@@ -245,7 +274,7 @@
   "blocking": [
     {
       "description": "Whether the element is [potentially render-blocking](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#potentially-render-blocking)",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)",
       "type": "string",
       "elements": {
         "byName": {
@@ -266,7 +295,11 @@
     {
       "description": "[Character encoding declaration](https://html.spec.whatwg.org/multipage/semantics.html#character-encoding-declaration)",
       "typeDescription": "\"`utf-8`\"",
-      "type": "string",
+      "type": "\"utf-8\" | (string & {})",
+      "keywords": [
+        "utf-8"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "meta": {
@@ -280,7 +313,8 @@
     {
       "description": "Whether the control is checked",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"checked\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "input": {
@@ -329,7 +363,13 @@
     {
       "description": "Which user actions will close the dialog",
       "typeDescription": "\"[`any`](https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-closedby-any)\"; \"[`closerequest`](https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-closedby-closerequest)\"; \"[`none`](https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-closedby-none)\";",
-      "type": "string",
+      "type": "\"any\" | \"closerequest\" | \"none\" | (string & {})",
+      "keywords": [
+        "any",
+        "closerequest",
+        "none"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "dialog": {
@@ -357,7 +397,12 @@
     {
       "description": "The color space of the serialized color",
       "typeDescription": "\"[`limited-srgb`](https://html.spec.whatwg.org/multipage/input.html#attr-input-colorspace-limited-srgb)\"; \"[`display-p3`](https://html.spec.whatwg.org/multipage/input.html#attr-input-colorspace-display-p3)\"",
-      "type": "string",
+      "type": "\"limited-srgb\" | \"display-p3\" | (string & {})",
+      "keywords": [
+        "limited-srgb",
+        "display-p3"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "input": {
@@ -371,7 +416,7 @@
     {
       "description": "Maximum number of characters per line",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "textarea": {
@@ -385,7 +430,7 @@
     {
       "description": "Number of columns that the cell is to span",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "td": {
@@ -401,8 +446,17 @@
   "command": [
     {
       "description": "Indicates to the targeted element which action to take.",
-      "typeDescription": "\"[`toggle-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-toggle-popover)\"; \"[`show-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-show-popover)\"; \"[`hide-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-hide-popover)\"; \"[`close`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-close)\"; \"[`show-modal`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-show-modal)\"; a [custom command keyword](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-custom)",
-      "type": "string",
+      "typeDescription": "\"[`toggle-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-toggle-popover)\"; \"[`show-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-show-popover)\"; \"[`hide-popover`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-hide-popover)\"; \"[`close`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-close)\"; \"[`request-close`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-request-close)\"; \"[`show-modal`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-show-modal)\"; a [custom command keyword](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command-custom)",
+      "type": "\"toggle-popover\" | \"show-popover\" | \"hide-popover\" | \"close\" | \"request-close\" | \"show-modal\" | (string & {})",
+      "keywords": [
+        "toggle-popover",
+        "show-popover",
+        "hide-popover",
+        "close",
+        "request-close",
+        "show-modal"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "button": {
@@ -415,7 +469,7 @@
   "commandfor": [
     {
       "description": "Targets another element to be invoked.",
-      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)*",
+      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)",
       "type": "string",
       "elements": {
         "byName": {
@@ -429,7 +483,7 @@
   "content": [
     {
       "description": "Value of the element",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -443,8 +497,15 @@
   "contenteditable": [
     {
       "description": "Whether the element is editable",
-      "typeDescription": "\"`true`\"; \"`plaintext-only`\"; \"`false`\"",
-      "type": "string",
+      "typeDescription": "\"`true`\"; \"`false`\"; \"`plaintext-only`\"; the empty string",
+      "type": "\"true\" | \"false\" | \"plaintext-only\" | \"\" | (string & {})",
+      "keywords": [
+        "true",
+        "false",
+        "plaintext-only",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-contenteditable"
@@ -456,7 +517,8 @@
     {
       "description": "Show user agent controls",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"controls\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "audio": {
@@ -464,6 +526,9 @@
           },
           "video": {
             "specLink": "https://html.spec.whatwg.org/multipage/media.html#attr-media-controls"
+          },
+          "img": {
+            "specLink": "https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-controls"
           }
         }
       }
@@ -472,7 +537,7 @@
   "coords": [
     {
       "description": "Coordinates for the shape to be created in an [image map](https://html.spec.whatwg.org/multipage/image-maps.html#image-map)",
-      "typeDescription": "[Valid list of floating-point numbers](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-list-of-floating-point-numbers)*",
+      "typeDescription": "[Valid list of floating-point numbers](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-list-of-floating-point-numbers)",
       "type": "string",
       "elements": {
         "byName": {
@@ -486,8 +551,14 @@
   "crossorigin": [
     {
       "description": "How the element handles crossorigin requests",
-      "typeDescription": "\"[`anonymous`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-crossorigin-anonymous-keyword)\"; \"[`use-credentials`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-crossorigin-use-credentials-keyword)\"",
-      "type": "string",
+      "typeDescription": "\"[`anonymous`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-crossorigin-anonymous-keyword)\"; \"[`use-credentials`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-crossorigin-use-credentials-keyword)\"; the empty string",
+      "type": "\"anonymous\" | \"use-credentials\" | \"\" | (string & {})",
+      "keywords": [
+        "anonymous",
+        "use-credentials",
+        ""
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "audio": {
@@ -505,6 +576,19 @@
           "video": {
             "specLink": "https://html.spec.whatwg.org/multipage/media.html#attr-media-crossorigin"
           }
+        }
+      }
+    }
+  ],
+  "customelementregistry": [
+    {
+      "description": "Whether the parser should leave the element's custom element registry null",
+      "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
+      "type": "boolean | \"\" | \"customelementregistry\"",
+      "boolean": true,
+      "elements": {
+        "global": {
+          "specLink": "https://html.spec.whatwg.org/multipage/custom-elements.html#the-customelementregistry-attribute"
         }
       }
     }
@@ -542,7 +626,7 @@
     {
       "description": "Machine-readable value",
       "typeDescription": "[Valid month string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-month-string), [valid date string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string), [valid yearless date string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-yearless-date-string), [valid time string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-time-string), [valid local date and time string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-local-date-and-time-string), [valid time-zone offset string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-time-zone-offset-string), [valid global date and time string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-global-date-and-time-string), [valid week string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-week-string), [valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer), or [valid duration string](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-duration-string)",
-      "type": "number | string",
+      "type": "string",
       "elements": {
         "byName": {
           "time": {
@@ -556,7 +640,13 @@
     {
       "description": "Decoding hint to use when processing this image for presentation",
       "typeDescription": "\"[`sync`](https://html.spec.whatwg.org/multipage/images.html#attr-img-decoding-sync)\"; \"[`async`](https://html.spec.whatwg.org/multipage/images.html#attr-img-decoding-async)\"; \"[`auto`](https://html.spec.whatwg.org/multipage/images.html#attr-img-decoding-auto)\"",
-      "type": "string",
+      "type": "\"sync\" | \"async\" | \"auto\" | (string & {})",
+      "keywords": [
+        "sync",
+        "async",
+        "auto"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "img": {
@@ -570,7 +660,8 @@
     {
       "description": "Enable the track if no other [text track](https://html.spec.whatwg.org/multipage/media.html#text-track) is more suitable",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"default\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "track": {
@@ -584,7 +675,8 @@
     {
       "description": "Defer script execution",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"defer\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "script": {
@@ -598,7 +690,13 @@
     {
       "description": "[The text directionality](https://html.spec.whatwg.org/multipage/dom.html#the-directionality) of the element",
       "typeDescription": "\"[`ltr`](https://html.spec.whatwg.org/multipage/dom.html#attr-dir-ltr)\"; \"[`rtl`](https://html.spec.whatwg.org/multipage/dom.html#attr-dir-rtl)\"; \"[`auto`](https://html.spec.whatwg.org/multipage/dom.html#attr-dir-auto)\"",
-      "type": "string",
+      "type": "\"ltr\" | \"rtl\" | \"auto\" | (string & {})",
+      "keywords": [
+        "ltr",
+        "rtl",
+        "auto"
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/dom.html#attr-dir"
@@ -608,7 +706,12 @@
     {
       "description": "[The text directionality](https://html.spec.whatwg.org/multipage/dom.html#the-directionality) of the element",
       "typeDescription": "\"[`ltr`](https://html.spec.whatwg.org/multipage/dom.html#attr-dir-ltr)\"; \"[`rtl`](https://html.spec.whatwg.org/multipage/dom.html#attr-dir-rtl)\"",
-      "type": "string",
+      "type": "\"ltr\" | \"rtl\" | (string & {})",
+      "keywords": [
+        "ltr",
+        "rtl"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "bdo": {
@@ -621,7 +724,7 @@
   "dirname": [
     {
       "description": "Name of form control to use for sending the element's [directionality](https://html.spec.whatwg.org/multipage/dom.html#the-directionality) in [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -639,7 +742,8 @@
     {
       "description": "Whether the form control is disabled",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"disabled\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "button": {
@@ -669,7 +773,8 @@
     {
       "description": "Whether the descendant form controls, except any inside [`legend`](https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element), are disabled",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"disabled\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "fieldset": {
@@ -681,7 +786,8 @@
     {
       "description": "Whether the link is disabled",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"disabled\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "link": {
@@ -712,7 +818,12 @@
     {
       "description": "Whether the element is draggable",
       "typeDescription": "\"`true`\"; \"`false`\"",
-      "type": "string",
+      "type": "\"true\" | \"false\" | (string & {})",
+      "keywords": [
+        "true",
+        "false"
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/dnd.html#attr-draggable"
@@ -724,7 +835,13 @@
     {
       "description": "[Entry list](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#entry-list) encoding type to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "\"[`application/x-www-form-urlencoded`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-urlencoded)\"; \"[`multipart/form-data`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-formdata)\"; \"[`text/plain`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-text)\"",
-      "type": "string",
+      "type": "\"application/x-www-form-urlencoded\" | \"multipart/form-data\" | \"text/plain\" | (string & {})",
+      "keywords": [
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+        "text/plain"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "form": {
@@ -738,7 +855,17 @@
     {
       "description": "Hint for selecting an enter key action",
       "typeDescription": "\"[`enter`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-enter)\"; \"[`done`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-done)\"; \"[`go`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-go)\"; \"[`next`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-next)\"; \"[`previous`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-previous)\"; \"[`search`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-search)\"; \"[`send`](https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint-keyword-send)\"",
-      "type": "string",
+      "type": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\" | (string & {})",
+      "keywords": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-enterkeyhint"
@@ -750,7 +877,13 @@
     {
       "description": "Sets the [priority](https://fetch.spec.whatwg.org/#request-priority) for [fetches](https://fetch.spec.whatwg.org/#concept-fetch) initiated by the element",
       "typeDescription": "\"[`auto`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-fetchpriority-auto)\"; \"[`high`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-fetchpriority-high)\"; \"[`low`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-fetchpriority-low)\"",
-      "type": "string",
+      "type": "\"auto\" | \"high\" | \"low\" | (string & {})",
+      "keywords": [
+        "auto",
+        "high",
+        "low"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "img": {
@@ -769,7 +902,7 @@
   "for": [
     {
       "description": "Associate the label with form control",
-      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)*",
+      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)",
       "type": "string",
       "elements": {
         "byName": {
@@ -781,7 +914,7 @@
     },
     {
       "description": "Specifies controls from which the output was calculated",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs",
       "type": "string",
       "elements": {
         "byName": {
@@ -790,12 +923,24 @@
           }
         }
       }
+    },
+    {
+      "description": "Updates existing content",
+      "typeDescription": "Text",
+      "type": "string",
+      "elements": {
+        "byName": {
+          "template": {
+            "specLink": "https://html.spec.whatwg.org/multipage/scripting.html#attr-template-for"
+          }
+        }
+      }
     }
   ],
   "form": [
     {
       "description": "Associates the element with a [`form`](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) element",
-      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)*",
+      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)",
       "type": "string",
       "elements": {
         "byName": {
@@ -848,7 +993,13 @@
     {
       "description": "[Entry list](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#entry-list) encoding type to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "\"[`application/x-www-form-urlencoded`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-urlencoded)\"; \"[`multipart/form-data`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-formdata)\"; \"[`text/plain`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype-text)\"",
-      "type": "string",
+      "type": "\"application/x-www-form-urlencoded\" | \"multipart/form-data\" | \"text/plain\" | (string & {})",
+      "keywords": [
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+        "text/plain"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "button": {
@@ -864,8 +1015,14 @@
   "formmethod": [
     {
       "description": "Variant to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
-      "typeDescription": "\"`GET`\"; \"`POST`\"; \"`dialog`\"",
-      "type": "string",
+      "typeDescription": "\"[`get`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-get-keyword)\"; \"[`post`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-post-keyword)\"; \"[`dialog`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-dialog-keyword)\"",
+      "type": "\"get\" | \"post\" | \"dialog\" | (string & {})",
+      "keywords": [
+        "get",
+        "post",
+        "dialog"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "button": {
@@ -882,7 +1039,8 @@
     {
       "description": "Bypass form control validation for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"formnovalidate\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "button": {
@@ -915,7 +1073,7 @@
   "headers": [
     {
       "description": "The header cells for this cell",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs",
       "type": "string",
       "elements": {
         "byName": {
@@ -929,11 +1087,36 @@
       }
     }
   ],
+  "headingoffset": [
+    {
+      "description": "Offsets heading levels for descendants",
+      "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) between 0 and 8",
+      "type": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\"",
+      "elements": {
+        "global": {
+          "specLink": "https://html.spec.whatwg.org/multipage/sections.html#attr-headingoffset"
+        }
+      }
+    }
+  ],
+  "headingreset": [
+    {
+      "description": "Prevents a heading offset computation from traversing beyond the element with the attribute",
+      "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
+      "type": "boolean | \"\" | \"headingreset\"",
+      "boolean": true,
+      "elements": {
+        "global": {
+          "specLink": "https://html.spec.whatwg.org/multipage/sections.html#attr-headingreset"
+        }
+      }
+    }
+  ],
   "height": [
     {
       "description": "Vertical dimension",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "canvas": {
@@ -968,7 +1151,13 @@
     {
       "description": "Whether the element is relevant",
       "typeDescription": "\"[`until-found`](https://html.spec.whatwg.org/multipage/interaction.html#attr-hidden-until-found)\"; \"[`hidden`](https://html.spec.whatwg.org/multipage/interaction.html#attr-hidden)\"; the empty string",
-      "type": "string",
+      "type": "\"until-found\" | \"hidden\" | \"\" | (string & {})",
+      "keywords": [
+        "until-found",
+        "hidden",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-hidden"
@@ -979,8 +1168,8 @@
   "high": [
     {
       "description": "Low limit of high range",
-      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)*",
-      "type": "number | string",
+      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -1052,7 +1241,15 @@
     {
       "description": "Pragma directive",
       "typeDescription": "\"[`content-type`](https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-keyword-content-type)\"; \"[`default-style`](https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-keyword-default-style)\"; \"[`refresh`](https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-keyword-refresh)\"; \"[`x-ua-compatible`](https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-keyword-x-ua-compatible)\"; \"[`content-security-policy`](https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-keyword-content-security-policy)\"",
-      "type": "string",
+      "type": "\"content-type\" | \"default-style\" | \"refresh\" | \"x-ua-compatible\" | \"content-security-policy\" | (string & {})",
+      "keywords": [
+        "content-type",
+        "default-style",
+        "refresh",
+        "x-ua-compatible",
+        "content-security-policy"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "meta": {
@@ -1065,7 +1262,7 @@
   "id": [
     {
       "description": "The element's [ID](https://dom.spec.whatwg.org/#concept-id)",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "global": {
@@ -1106,7 +1303,8 @@
     {
       "description": "Whether the element is [inert](https://html.spec.whatwg.org/multipage/interaction.html#inert).",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"inert\"",
+      "boolean": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#the-inert-attribute"
@@ -1118,7 +1316,18 @@
     {
       "description": "Hint for selecting an input modality",
       "typeDescription": "\"[`none`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-none)\"; \"[`text`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-text)\"; \"[`tel`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-tel)\"; \"[`email`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-email)\"; \"[`url`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-url)\"; \"[`numeric`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-numeric)\"; \"[`decimal`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-decimal)\"; \"[`search`](https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode-keyword-search)\"",
-      "type": "string",
+      "type": "\"none\" | \"text\" | \"tel\" | \"email\" | \"url\" | \"numeric\" | \"decimal\" | \"search\" | (string & {})",
+      "keywords": [
+        "none",
+        "text",
+        "tel",
+        "email",
+        "url",
+        "numeric",
+        "decimal",
+        "search"
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode"
@@ -1159,7 +1368,8 @@
     {
       "description": "Whether the image is a server-side image map",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"ismap\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "img": {
@@ -1184,7 +1394,7 @@
   "itemprop": [
     {
       "description": "[Property names](https://html.spec.whatwg.org/multipage/microdata.html#property-names) of a microdata item",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of [valid absolute URLs](https://url.spec.whatwg.org/#syntax-url-absolute), [defined property names](https://html.spec.whatwg.org/multipage/microdata.html#defined-property-name), or text*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of [valid absolute URLs](https://url.spec.whatwg.org/#syntax-url-absolute), [defined property names](https://html.spec.whatwg.org/multipage/microdata.html#defined-property-name), or text",
       "type": "string",
       "elements": {
         "global": {
@@ -1196,7 +1406,7 @@
   "itemref": [
     {
       "description": "[Referenced](https://html.spec.whatwg.org/multipage/dom.html#referenced) elements",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of IDs",
       "type": "string",
       "elements": {
         "global": {
@@ -1209,7 +1419,8 @@
     {
       "description": "Introduces a microdata item",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"itemscope\"",
+      "boolean": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/microdata.html#attr-itemscope"
@@ -1220,7 +1431,7 @@
   "itemtype": [
     {
       "description": "[Item types](https://html.spec.whatwg.org/multipage/microdata.html#item-types) of a microdata item",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of [valid absolute URLs](https://url.spec.whatwg.org/#syntax-url-absolute)*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens) consisting of [valid absolute URLs](https://url.spec.whatwg.org/#syntax-url-absolute)",
       "type": "string",
       "elements": {
         "global": {
@@ -1233,7 +1444,15 @@
     {
       "description": "The type of text track",
       "typeDescription": "\"[`subtitles`](https://html.spec.whatwg.org/multipage/media.html#attr-track-kind-keyword-subtitles)\"; \"[`captions`](https://html.spec.whatwg.org/multipage/media.html#attr-track-kind-keyword-captions)\"; \"[`descriptions`](https://html.spec.whatwg.org/multipage/media.html#attr-track-kind-keyword-descriptions)\"; \"[`chapters`](https://html.spec.whatwg.org/multipage/media.html#attr-track-kind-keyword-chapters)\"; \"[`metadata`](https://html.spec.whatwg.org/multipage/media.html#attr-track-kind-keyword-metadata)\"",
-      "type": "string",
+      "type": "\"subtitles\" | \"captions\" | \"descriptions\" | \"chapters\" | \"metadata\" | (string & {})",
+      "keywords": [
+        "subtitles",
+        "captions",
+        "descriptions",
+        "chapters",
+        "metadata"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "track": {
@@ -1278,7 +1497,7 @@
   "list": [
     {
       "description": "List of autocomplete options",
-      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)*",
+      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1293,7 +1512,12 @@
     {
       "description": "Used when determining loading deferral",
       "typeDescription": "\"[`lazy`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-loading-lazy)\"; \"[`eager`](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#attr-loading-eager)\"",
-      "type": "string",
+      "type": "\"lazy\" | \"eager\" | (string & {})",
+      "keywords": [
+        "lazy",
+        "eager"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "iframe": {
@@ -1301,6 +1525,12 @@
           },
           "img": {
             "specLink": "https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-loading"
+          },
+          "audio": {
+            "specLink": "https://html.spec.whatwg.org/multipage/media.html#attr-media-loading"
+          },
+          "video": {
+            "specLink": "https://html.spec.whatwg.org/multipage/media.html#attr-media-loading"
           }
         }
       }
@@ -1310,7 +1540,8 @@
     {
       "description": "Whether to loop the [media resource](https://html.spec.whatwg.org/multipage/media.html#media-resource)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"loop\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "audio": {
@@ -1326,8 +1557,8 @@
   "low": [
     {
       "description": "High limit of low range",
-      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)*",
-      "type": "number | string",
+      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -1340,7 +1571,7 @@
   "max": [
     {
       "description": "Maximum value",
-      "typeDescription": "Varies*",
+      "typeDescription": "Varies",
       "type": "string",
       "elements": {
         "byName": {
@@ -1352,8 +1583,8 @@
     },
     {
       "description": "Upper bound of range",
-      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)*",
-      "type": "number | string",
+      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -1370,7 +1601,7 @@
     {
       "description": "Maximum [length](https://infra.spec.whatwg.org/#string-length) of value",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "input": {
@@ -1409,8 +1640,14 @@
   "method": [
     {
       "description": "Variant to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
-      "typeDescription": "\"[`GET`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-get-keyword)\"; \"[`POST`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-post-keyword)\"; \"[`dialog`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-dialog-keyword)\"",
-      "type": "string",
+      "typeDescription": "\"[`get`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-get-keyword)\"; \"[`post`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-post-keyword)\"; \"[`dialog`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-method-dialog-keyword)\"",
+      "type": "\"get\" | \"post\" | \"dialog\" | (string & {})",
+      "keywords": [
+        "get",
+        "post",
+        "dialog"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "form": {
@@ -1423,7 +1660,7 @@
   "min": [
     {
       "description": "Minimum value",
-      "typeDescription": "Varies*",
+      "typeDescription": "Varies",
       "type": "string",
       "elements": {
         "byName": {
@@ -1435,8 +1672,8 @@
     },
     {
       "description": "Lower bound of range",
-      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)*",
-      "type": "number | string",
+      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -1450,7 +1687,7 @@
     {
       "description": "Minimum [length](https://infra.spec.whatwg.org/#string-length) of value",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "input": {
@@ -1467,7 +1704,8 @@
     {
       "description": "Whether to allow multiple values",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"multiple\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "input": {
@@ -1484,7 +1722,8 @@
     {
       "description": "Whether to mute the [media resource](https://html.spec.whatwg.org/multipage/media.html#media-resource) by default",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"muted\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "audio": {
@@ -1500,7 +1739,7 @@
   "name": [
     {
       "description": "Name of the element to use for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2) and in the [`form.elements`](https://html.spec.whatwg.org/multipage/forms.html#dom-form-elements) API",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1530,7 +1769,7 @@
     },
     {
       "description": "Name of group of mutually-exclusive [`details`](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) elements",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1542,7 +1781,7 @@
     },
     {
       "description": "Name of form to use in the [`document.forms`](https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms) API",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1569,7 +1808,7 @@
     },
     {
       "description": "Name of [image map](https://html.spec.whatwg.org/multipage/image-maps.html#image-map) to [reference](https://html.spec.whatwg.org/multipage/dom.html#referenced) from the [`usemap`](https://html.spec.whatwg.org/multipage/image-maps.html#attr-hyperlink-usemap) attribute",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1581,7 +1820,7 @@
     },
     {
       "description": "Metadata name",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1608,7 +1847,8 @@
     {
       "description": "Prevents execution in user agents that support [module scripts](https://html.spec.whatwg.org/multipage/webappapis.html#module-script)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"nomodule\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "script": {
@@ -1634,7 +1874,8 @@
     {
       "description": "Bypass form control validation for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"novalidate\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "form": {
@@ -1648,7 +1889,8 @@
     {
       "description": "Whether the details are visible",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"open\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "details": {
@@ -1660,7 +1902,8 @@
     {
       "description": "Whether the dialog box is showing",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"open\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "dialog": {
@@ -1673,8 +1916,8 @@
   "optimum": [
     {
       "description": "Optimum value in gauge",
-      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)*",
-      "type": "number | string",
+      "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -1718,7 +1961,7 @@
   "placeholder": [
     {
       "description": "User-visible label to be placed within the form control",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1736,7 +1979,8 @@
     {
       "description": "Encourage the user agent to display video content within the element's playback area",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"playsinline\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "video": {
@@ -1749,8 +1993,15 @@
   "popover": [
     {
       "description": "Makes the element a [popover](https://html.spec.whatwg.org/multipage/popover.html#attr-popover) element",
-      "typeDescription": "\"[`auto`](https://html.spec.whatwg.org/multipage/popover.html#attr-popover-auto)\"; \"[`manual`](https://html.spec.whatwg.org/multipage/popover.html#attr-popover-manual)\";",
-      "type": "string",
+      "typeDescription": "\"[`auto`](https://html.spec.whatwg.org/multipage/popover.html#attr-popover-auto)\"; \"[`manual`](https://html.spec.whatwg.org/multipage/popover.html#attr-popover-manual)\"; \"[`hint`](https://html.spec.whatwg.org/multipage/popover.html#attr-popover-hint)\"; the empty string",
+      "type": "\"auto\" | \"manual\" | \"hint\" | \"\" | (string & {})",
+      "keywords": [
+        "auto",
+        "manual",
+        "hint",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/popover.html#attr-popover"
@@ -1761,7 +2012,7 @@
   "popovertarget": [
     {
       "description": "Targets a popover element to toggle, show, or hide",
-      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)*",
+      "typeDescription": "[ID](https://dom.spec.whatwg.org/#concept-id)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1779,7 +2030,13 @@
     {
       "description": "Indicates whether a targeted popover element is to be toggled, shown, or hidden",
       "typeDescription": "\"[`toggle`](https://html.spec.whatwg.org/multipage/popover.html#attr-popovertargetaction-toggle)\"; \"[`show`](https://html.spec.whatwg.org/multipage/popover.html#attr-popovertargetaction-show)\"; \"[`hide`](https://html.spec.whatwg.org/multipage/popover.html#attr-popovertargetaction-hide)\"",
-      "type": "string",
+      "type": "\"toggle\" | \"show\" | \"hide\" | (string & {})",
+      "keywords": [
+        "toggle",
+        "show",
+        "hide"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "button": {
@@ -1809,8 +2066,15 @@
   "preload": [
     {
       "description": "Hints how much buffering the [media resource](https://html.spec.whatwg.org/multipage/media.html#media-resource) will likely need",
-      "typeDescription": "\"[`none`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-none)\"; \"[`metadata`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-metadata)\"; \"[`auto`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-auto)\"",
-      "type": "string",
+      "typeDescription": "\"[`none`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-none)\"; \"[`metadata`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-metadata)\"; \"[`auto`](https://html.spec.whatwg.org/multipage/media.html#attr-media-preload-auto)\"; the empty string",
+      "type": "\"none\" | \"metadata\" | \"auto\" | \"\" | (string & {})",
+      "keywords": [
+        "none",
+        "metadata",
+        "auto",
+        ""
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "audio": {
@@ -1827,7 +2091,8 @@
     {
       "description": "Whether to allow the value to be edited by the user",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"readonly\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "input": {
@@ -1842,7 +2107,8 @@
     {
       "description": "Affects [`willValidate`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#dom-elementinternals-willvalidate), plus any behavior added by the custom element author",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"readonly\"",
+      "boolean": true,
       "elements": {
         "form-associated custom elements": {
           "specLink": "https://html.spec.whatwg.org/multipage/custom-elements.html#attr-face-readonly"
@@ -1882,7 +2148,7 @@
   "rel": [
     {
       "description": "Relationship between the location in the document containing the [hyperlink](https://html.spec.whatwg.org/multipage/links.html#hyperlink) and the destination resource",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1897,7 +2163,7 @@
     },
     {
       "description": "Relationship between the document containing the [hyperlink](https://html.spec.whatwg.org/multipage/links.html#hyperlink) and the destination resource",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)",
       "type": "string",
       "elements": {
         "byName": {
@@ -1912,7 +2178,8 @@
     {
       "description": "Whether the control is required for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"required\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "input": {
@@ -1932,7 +2199,8 @@
     {
       "description": "Number the list backwards",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"reversed\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "ol": {
@@ -1946,7 +2214,7 @@
     {
       "description": "Number of lines to show",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "textarea": {
@@ -1960,7 +2228,7 @@
     {
       "description": "Number of rows that the cell is to span",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "td": {
@@ -1976,7 +2244,7 @@
   "sandbox": [
     {
       "description": "Security rules for nested content",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens), [ASCII case-insensitive](https://infra.spec.whatwg.org/#ascii-case-insensitive), consisting of \n- \"[`allow-downloads`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-downloads)\"\n- \"[`allow-forms`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-forms)\"\n- \"[`allow-modals`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-modals)\"\n- \"[`allow-orientation-lock`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-orientation-lock)\"\n- \"[`allow-pointer-lock`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-pointer-lock)\"\n- \"[`allow-popups`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-popups)\"\n- \"[`allow-popups-to-escape-sandbox`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-popups-to-escape-sandbox)\"\n- \"[`allow-presentation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-presentation)\"\n- \"[`allow-same-origin`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-same-origin)\"\n- \"[`allow-scripts`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-scripts)\"\n- \"[`allow-top-navigation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation)\"\n- \"[`allow-top-navigation-by-user-activation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation-by-user-activation)\"\n- \"[`allow-top-navigation-to-custom-protocols`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation-to-custom-protocols)\"",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens), [ASCII case-insensitive](https://infra.spec.whatwg.org/#ascii-case-insensitive), consisting of\n- \"[`allow-downloads`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-downloads)\"\n- \"[`allow-forms`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-forms)\"\n- \"[`allow-modals`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-modals)\"\n- \"[`allow-orientation-lock`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-orientation-lock)\"\n- \"[`allow-pointer-lock`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-pointer-lock)\"\n- \"[`allow-popups`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-popups)\"\n- \"[`allow-popups-to-escape-sandbox`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-popups-to-escape-sandbox)\"\n- \"[`allow-presentation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-presentation)\"\n- \"[`allow-same-origin`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-same-origin)\"\n- \"[`allow-scripts`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-scripts)\"\n- \"[`allow-top-navigation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation)\"\n- \"[`allow-top-navigation-by-user-activation`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation-by-user-activation)\"\n- \"[`allow-top-navigation-to-custom-protocols`](https://html.spec.whatwg.org/multipage/browsers.html#attr-iframe-sandbox-allow-top-navigation-to-custom-protocols)\"",
       "type": "string",
       "elements": {
         "byName": {
@@ -1991,7 +2259,14 @@
     {
       "description": "Specifies which cells the header cell applies to",
       "typeDescription": "\"[`row`](https://html.spec.whatwg.org/multipage/tables.html#attr-th-scope-row)\"; \"[`col`](https://html.spec.whatwg.org/multipage/tables.html#attr-th-scope-col)\"; \"[`rowgroup`](https://html.spec.whatwg.org/multipage/tables.html#attr-th-scope-rowgroup)\"; \"[`colgroup`](https://html.spec.whatwg.org/multipage/tables.html#attr-th-scope-colgroup)\"",
-      "type": "string",
+      "type": "\"row\" | \"col\" | \"rowgroup\" | \"colgroup\" | (string & {})",
+      "keywords": [
+        "row",
+        "col",
+        "rowgroup",
+        "colgroup"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "th": {
@@ -2005,7 +2280,8 @@
     {
       "description": "Whether the option is selected by default",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"selected\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "option": {
@@ -2019,7 +2295,8 @@
     {
       "description": "Sets [clonable](https://dom.spec.whatwg.org/#shadowroot-clonable) on a declarative shadow root",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"shadowrootclonable\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "template": {
@@ -2033,7 +2310,8 @@
     {
       "description": "Enables declarative shadow roots to indicate they will use a custom element registry",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"shadowrootcustomelementregistry\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "template": {
@@ -2047,7 +2325,8 @@
     {
       "description": "Sets [delegates focus](https://dom.spec.whatwg.org/#shadowroot-delegates-focus) on a declarative shadow root",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"shadowrootdelegatesfocus\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "template": {
@@ -2061,7 +2340,12 @@
     {
       "description": "Enables streaming declarative shadow roots",
       "typeDescription": "\"`open`\"; \"`closed`\"",
-      "type": "string",
+      "type": "\"open\" | \"closed\" | (string & {})",
+      "keywords": [
+        "open",
+        "closed"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "template": {
@@ -2073,9 +2357,10 @@
   ],
   "shadowrootserializable": [
     {
-      "description": "Sets [serializable](https://html.spec.whatwg.org/multipage/structured-data.html#serializable) on a declarative shadow root",
+      "description": "Sets [serializable](https://dom.spec.whatwg.org/#shadowroot-serializable) on a declarative shadow root",
       "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
-      "type": "string",
+      "type": "boolean | \"\" | \"shadowrootserializable\"",
+      "boolean": true,
       "elements": {
         "byName": {
           "template": {
@@ -2085,11 +2370,37 @@
       }
     }
   ],
+  "shadowrootslotassignment": [
+    {
+      "description": "Sets [slot assignment](https://dom.spec.whatwg.org/#shadowroot-slot-assignment) on a declarative shadow root",
+      "typeDescription": "\"`named`\"; \"`manual`\"",
+      "type": "\"named\" | \"manual\" | (string & {})",
+      "keywords": [
+        "named",
+        "manual"
+      ],
+      "open": true,
+      "elements": {
+        "byName": {
+          "template": {
+            "specLink": "https://html.spec.whatwg.org/multipage/scripting.html#attr-template-shadowrootslotassignment"
+          }
+        }
+      }
+    }
+  ],
   "shape": [
     {
       "description": "The kind of shape to be created in an [image map](https://html.spec.whatwg.org/multipage/image-maps.html#image-map)",
       "typeDescription": "\"[`circle`](https://html.spec.whatwg.org/multipage/image-maps.html#attr-area-shape-keyword-circle)\"; \"[`default`](https://html.spec.whatwg.org/multipage/image-maps.html#attr-area-shape-keyword-default)\"; \"[`poly`](https://html.spec.whatwg.org/multipage/image-maps.html#attr-area-shape-keyword-poly)\"; \"[`rect`](https://html.spec.whatwg.org/multipage/image-maps.html#attr-area-shape-keyword-rect)\"",
-      "type": "string",
+      "type": "\"circle\" | \"default\" | \"poly\" | \"rect\" | (string & {})",
+      "keywords": [
+        "circle",
+        "default",
+        "poly",
+        "rect"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "area": {
@@ -2103,7 +2414,7 @@
     {
       "description": "Size of the control",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "input": {
@@ -2119,7 +2430,7 @@
   "sizes": [
     {
       "description": "Sizes of the icons (for [`rel`](https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel)=\"[`icon`](https://html.spec.whatwg.org/multipage/links.html#rel-icon)\")",
-      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens), [ASCII case-insensitive](https://infra.spec.whatwg.org/#ascii-case-insensitive), consisting of sizes*",
+      "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens), [ASCII case-insensitive](https://infra.spec.whatwg.org/#ascii-case-insensitive), consisting of sizes",
       "type": "string",
       "elements": {
         "byName": {
@@ -2152,7 +2463,7 @@
       "type": "string",
       "elements": {
         "global": {
-          "specLink": "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute"
+          "specLink": "https://html.spec.whatwg.org/multipage/dom.html#attr-slot"
         }
       }
     }
@@ -2161,7 +2472,7 @@
     {
       "description": "Number of columns spanned by the element",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "col": {
@@ -2178,7 +2489,13 @@
     {
       "description": "Whether the element is to have its spelling and grammar checked",
       "typeDescription": "\"[`true`](https://html.spec.whatwg.org/multipage/interaction.html#attr-spellcheck-true)\"; \"[`false`](https://html.spec.whatwg.org/multipage/interaction.html#attr-spellcheck-false)\"; the empty string",
-      "type": "string",
+      "type": "\"true\" | \"false\" | \"\" | (string & {})",
+      "keywords": [
+        "true",
+        "false",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-spellcheck"
@@ -2227,7 +2544,7 @@
   "srcdoc": [
     {
       "description": "A document to render in the [`iframe`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element)",
-      "typeDescription": "The source of [an `iframe` `srcdoc` document](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#an-iframe-srcdoc-document)*",
+      "typeDescription": "The source of [an `iframe` `srcdoc` document](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#an-iframe-srcdoc-document)",
       "type": "string",
       "elements": {
         "byName": {
@@ -2273,7 +2590,7 @@
     {
       "description": "[Starting value](https://html.spec.whatwg.org/multipage/grouping-content.html#concept-ol-start) of the list",
       "typeDescription": "[Valid integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "ol": {
@@ -2287,7 +2604,10 @@
     {
       "description": "Granularity to be matched by the form control's value",
       "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number) greater than zero, or \"`any`\"",
-      "type": "number | string",
+      "type": "number | `${number}` | \"any\"",
+      "keywords": [
+        "any"
+      ],
       "elements": {
         "byName": {
           "input": {
@@ -2300,7 +2620,7 @@
   "style": [
     {
       "description": "Presentational and formatting instructions",
-      "typeDescription": "CSS declarations*",
+      "typeDescription": "CSS declarations",
       "type": "string",
       "elements": {
         "global": {
@@ -2309,11 +2629,26 @@
       }
     }
   ],
+  "switch": [
+    {
+      "description": "Whether the control is a switch",
+      "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
+      "type": "boolean | \"\" | \"switch\"",
+      "boolean": true,
+      "elements": {
+        "byName": {
+          "input": {
+            "specLink": "https://html.spec.whatwg.org/multipage/input.html#attr-input-switch"
+          }
+        }
+      }
+    }
+  ],
   "tabindex": [
     {
       "description": "Whether the element is [focusable](https://html.spec.whatwg.org/multipage/interaction.html#focusable) and [sequentially focusable](https://html.spec.whatwg.org/multipage/interaction.html#sequentially-focusable), and the relative order of the element for the purposes of [sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation)",
       "typeDescription": "[Valid integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-tabindex"
@@ -2431,8 +2766,14 @@
   "translate": [
     {
       "description": "Whether the element is to be translated when the page is localized",
-      "typeDescription": "\"`yes`\"; \"`no`\"",
-      "type": "string",
+      "typeDescription": "\"`yes`\"; \"`no`\"; the empty string",
+      "type": "\"yes\" | \"no\" | \"\" | (string & {})",
+      "keywords": [
+        "yes",
+        "no",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/dom.html#attr-translate"
@@ -2459,7 +2800,13 @@
     {
       "description": "Type of button",
       "typeDescription": "\"[`submit`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type-submit)\"; \"[`reset`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type-reset)\"; \"[`button`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type-button)\"",
-      "type": "string",
+      "type": "\"submit\" | \"reset\" | \"button\" | (string & {})",
+      "keywords": [
+        "submit",
+        "reset",
+        "button"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "button": {
@@ -2501,7 +2848,14 @@
     {
       "description": "Kind of list marker",
       "typeDescription": "\"[`1`](https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-type-keyword-decimal)\"; \"[`a`](https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-type-keyword-lower-alpha)\"; \"[`A`](https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-type-keyword-upper-alpha)\"; \"[`i`](https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-type-keyword-lower-roman)\"; \"[`I`](https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-type-keyword-upper-roman)\"",
-      "type": "string",
+      "type": "\"1\" | \"a\" | \"A\" | \"i\" | \"I\"",
+      "keywords": [
+        "1",
+        "a",
+        "A",
+        "i",
+        "I"
+      ],
       "elements": {
         "byName": {
           "ol": {
@@ -2512,8 +2866,14 @@
     },
     {
       "description": "Type of script",
-      "typeDescription": "\"`module`\"; a [valid MIME type string](https://mimesniff.spec.whatwg.org/#valid-mime-type) that is not a [JavaScript MIME type essence match](https://mimesniff.spec.whatwg.org/#javascript-mime-type-essence-match)",
-      "type": "string",
+      "typeDescription": "\"`module`\"; \"`importmap`\"; \"`speculationrules`\"; a [valid MIME type string](https://mimesniff.spec.whatwg.org/#valid-mime-type) that is not a [JavaScript MIME type essence match](https://mimesniff.spec.whatwg.org/#javascript-mime-type-essence-match)",
+      "type": "\"module\" | \"importmap\" | \"speculationrules\" | (string & {})",
+      "keywords": [
+        "module",
+        "importmap",
+        "speculationrules"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "script": {
@@ -2526,7 +2886,7 @@
   "usemap": [
     {
       "description": "Name of [image map](https://html.spec.whatwg.org/multipage/image-maps.html#image-map) to use",
-      "typeDescription": "[Valid hash-name reference](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-hash-name-reference)*",
+      "typeDescription": "[Valid hash-name reference](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-hash-name-reference)",
       "type": "string",
       "elements": {
         "byName": {
@@ -2555,7 +2915,7 @@
     },
     {
       "description": "Machine-readable value",
-      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)*",
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
       "type": "string",
       "elements": {
         "byName": {
@@ -2567,7 +2927,7 @@
     },
     {
       "description": "Value of the form control",
-      "typeDescription": "Varies*",
+      "typeDescription": "Varies",
       "type": "string",
       "elements": {
         "byName": {
@@ -2580,7 +2940,7 @@
     {
       "description": "[Ordinal value](https://html.spec.whatwg.org/multipage/grouping-content.html#ordinal-value) of the list item",
       "typeDescription": "[Valid integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "li": {
@@ -2592,7 +2952,7 @@
     {
       "description": "Current value of the element",
       "typeDescription": "[Valid floating-point number](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "meter": {
@@ -2609,7 +2969,7 @@
     {
       "description": "Horizontal dimension",
       "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
-      "type": "number | string",
+      "type": "number | `${number}`",
       "elements": {
         "byName": {
           "canvas": {
@@ -2644,7 +3004,12 @@
     {
       "description": "How the value of the form control is to be wrapped for [form submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2)",
       "typeDescription": "\"[`soft`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-textarea-wrap-soft)\"; \"[`hard`](https://html.spec.whatwg.org/multipage/form-elements.html#attr-textarea-wrap-hard)\"",
-      "type": "string",
+      "type": "\"soft\" | \"hard\" | (string & {})",
+      "keywords": [
+        "soft",
+        "hard"
+      ],
+      "open": true,
       "elements": {
         "byName": {
           "textarea": {
@@ -2658,7 +3023,13 @@
     {
       "description": "Whether the element can offer writing suggestions or not.",
       "typeDescription": "\"[`true`](https://html.spec.whatwg.org/multipage/interaction.html#attr-writingsuggestions-true)\"; \"[`false`](https://html.spec.whatwg.org/multipage/interaction.html#attr-writingsuggestions-false)\"; the empty string",
-      "type": "string",
+      "type": "\"true\" | \"false\" | \"\" | (string & {})",
+      "keywords": [
+        "true",
+        "false",
+        ""
+      ],
+      "open": true,
       "elements": {
         "global": {
           "specLink": "https://html.spec.whatwg.org/multipage/interaction.html#attr-writingsuggestions"
@@ -2681,7 +3052,7 @@
   "exportparts": [
     {
       "description": "If the element is a shadow host, this is used to allow styling of parts from hosts inside the shadow tree by rules outside the shadow tree (as if they were elements in the same tree as the host, named by a part attribute).",
-      "typeDescription": "Comma-separated list of part mappings. Each part mapping is one of e.g. `innerIdent: outerIdent`, `ident` (shorthand), or `::fullyStylablePseudoElement: outerIdent`",
+      "typeDescription": "Comma-separated list of part mappings. Each part mapping is one of e.g. `innerIdent: outerIdent`, `ident` (shorthand), or `::fullyStyleablePseudoElement: outerIdent`",
       "type": "string",
       "elements": {
         "global": {

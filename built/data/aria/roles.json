@@ -8,7 +8,7 @@
     "specLink": "https://w3c.github.io/aria/#alertdialog"
   },
   "application": {
-    "description": "A [`structure`](https://w3c.github.io/aria/#structure) containing one or more focusable elements requiring user input, such as keyboard or gesture events, that do not follow a standard interaction pattern supported by a [`widget`](https://w3c.github.io/aria/#widget) role.",
+    "description": "A [`structure`](https://w3c.github.io/aria/#structure) containing one or more [focusable](https://w3c.github.io/aria/#dfn-focusable) elements requiring user input, such as keyboard or gesture events, that do not follow a standard interaction pattern supported by a [`widget`](https://w3c.github.io/aria/#widget) role.",
     "specLink": "https://w3c.github.io/aria/#application"
   },
   "article": {
@@ -76,11 +76,12 @@
     "specLink": "https://w3c.github.io/aria/#dialog"
   },
   "directory": {
-    "description": "[Deprecated in ARIA 1.2] A list of references to members of a group, such as a static table of contents.",
-    "specLink": "https://w3c.github.io/aria/#directory"
+    "description": "[Deprecated since ARIA 1.2] A list of references to members of a group, such as a static table of contents.",
+    "specLink": "https://w3c.github.io/aria/#directory",
+    "deprecated": true
   },
   "document": {
-    "description": "An [element](https://dom.spec.whatwg.org/#concept-element) containing content that [assistive technology](https://w3c.github.io/aria/#dfn-assistive-technologies) users might want to browse in a reading mode.",
+    "description": "An [element](https://dom.spec.whatwg.org/#concept-element) containing content that [assistive technology](https://w3c.github.io/aria/#assistive-technology) users might want to browse in a reading mode.",
     "specLink": "https://w3c.github.io/aria/#document"
   },
   "emphasis": {
@@ -104,7 +105,7 @@
     "specLink": "https://w3c.github.io/aria/#generic"
   },
   "grid": {
-    "description": "A composite [`widget`](https://w3c.github.io/aria/#widget) containing a collection of one or more rows with one or more cells where some or all cells in the grid are focusable by using methods of two-dimensional navigation, such as directional arrow keys.",
+    "description": "A composite [`widget`](https://w3c.github.io/aria/#widget) containing a collection of one or more rows with one or more cells where some or all cells in the grid are [focusable](https://w3c.github.io/aria/#dfn-focusable) by using methods of two-dimensional navigation, such as directional arrow keys.",
     "specLink": "https://w3c.github.io/aria/#grid"
   },
   "gridcell": {
@@ -112,7 +113,7 @@
     "specLink": "https://w3c.github.io/aria/#gridcell"
   },
   "group": {
-    "description": "A set of user interface [objects](https://w3c.github.io/aria/#dfn-object) that is not intended to be included in a page summary or table of contents by [assistive technologies](https://w3c.github.io/aria/#dfn-assistive-technologies).",
+    "description": "A set of user interface [objects](https://w3c.github.io/aria/#dfn-object) and information that is not intended to be included in a page summary or table of contents by [assistive technologies](https://w3c.github.io/aria/#assistive-technology).",
     "specLink": "https://w3c.github.io/aria/#group"
   },
   "heading": {
@@ -148,7 +149,7 @@
     "specLink": "https://w3c.github.io/aria/#listitem"
   },
   "log": {
-    "description": "A type of [live region](https://w3c.github.io/aria/#dfn-live-region) where new information is added in meaningful order and old information can disappear. See related [`marquee`](https://w3c.github.io/aria/#marquee).",
+    "description": "A type of [live region](https://w3c.github.io/aria/#dfn-live-region) where new information is added in meaningful order and old information can disappear.",
     "specLink": "https://w3c.github.io/aria/#log"
   },
   "main": {
@@ -160,7 +161,7 @@
     "specLink": "https://w3c.github.io/aria/#mark"
   },
   "marquee": {
-    "description": "A type of [live region](https://w3c.github.io/aria/#dfn-live-region) where non-essential information changes frequently. See related [`log`](https://w3c.github.io/aria/#log).",
+    "description": "A section of content where non-essential information changes frequently.",
     "specLink": "https://w3c.github.io/aria/#marquee"
   },
   "math": {
@@ -328,7 +329,7 @@
     "specLink": "https://w3c.github.io/aria/#time"
   },
   "timer": {
-    "description": "A type of [live region](https://w3c.github.io/aria/#dfn-live-region) containing a numerical counter which indicates an amount of elapsed time from a start point, or the time remaining until an end point.",
+    "description": "A section of content containing a numerical counter which indicates an amount of elapsed time from a start point, or the time remaining until an end point.",
     "specLink": "https://w3c.github.io/aria/#timer"
   },
   "toolbar": {
@@ -350,5 +351,183 @@
   "treeitem": {
     "description": "An item in a [`tree`](https://w3c.github.io/aria/#tree).",
     "specLink": "https://w3c.github.io/aria/#treeitem"
+  },
+  "doc-abstract": {
+    "description": "A short summary of the principal ideas, concepts, and conclusions of the work, or of a section or excerpt within it.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-abstract"
+  },
+  "doc-acknowledgments": {
+    "description": "A section or statement that acknowledges significant contributions by persons, organizations, governments, and other entities to the realization of the work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-acknowledgments"
+  },
+  "doc-afterword": {
+    "description": "A closing statement from the author or a person of importance, typically providing insight into how the content came to be written, its significance, or related events that have transpired since its timeline.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-afterword"
+  },
+  "doc-appendix": {
+    "description": "A section of supplemental information located after the primary content that informs the content but is not central to it.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-appendix"
+  },
+  "doc-backlink": {
+    "description": "A link that allows the user to return to a related location in the content (e.g., from a footnote to its reference or from a glossary definition to where a term is used).",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-backlink"
+  },
+  "doc-biblioentry": {
+    "description": "[Deprecated in DPUB-ARIA 1.1] A single reference to an external source in a bibliography. A biblioentry typically provides more detailed information than its reference(s) in the content (e.g., full title, author(s), publisher, publication date, etc.).",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-biblioentry",
+    "deprecated": true
+  },
+  "doc-bibliography": {
+    "description": "A list of external references cited in the work, which could be to print or digital sources.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-bibliography"
+  },
+  "doc-biblioref": {
+    "description": "A reference to a bibliography entry.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-biblioref"
+  },
+  "doc-chapter": {
+    "description": "A major thematic section of content in a work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-chapter"
+  },
+  "doc-colophon": {
+    "description": "A short section of production notes particular to the edition (e.g., describing the typeface used), often located at the end of a work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-colophon"
+  },
+  "doc-conclusion": {
+    "description": "A concluding section or statement that summarizes the work or wraps up the narrative.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-conclusion"
+  },
+  "doc-cover": {
+    "description": "An image that sets the mood or tone for the work and typically includes the title and author.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-cover"
+  },
+  "doc-credit": {
+    "description": "An acknowledgment of the source of integrated content from third-party sources, such as photos. Typically identifies the creator, copyright, and any restrictions on reuse.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-credit"
+  },
+  "doc-credits": {
+    "description": "A collection of credits.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-credits"
+  },
+  "doc-dedication": {
+    "description": "An inscription at the front of the work, typically addressed in tribute to one or more persons close to the author.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-dedication"
+  },
+  "doc-endnote": {
+    "description": "[Deprecated in DPUB-ARIA 1.1] One of a collection of notes that occur at the end of a work, or a section within it, that provides additional context to a referenced passage of text.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-endnote",
+    "deprecated": true
+  },
+  "doc-endnotes": {
+    "description": "A collection of notes at the end of a work or a section within it.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-endnotes"
+  },
+  "doc-epigraph": {
+    "description": "A quotation set at the start of the work or a section that establishes the theme or sets the mood.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-epigraph"
+  },
+  "doc-epilogue": {
+    "description": "A concluding section of narrative that wraps up or comments on the actions and events of the work, typically from a future perspective.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-epilogue"
+  },
+  "doc-errata": {
+    "description": "A set of corrections discovered after initial publication of the work, sometimes referred to as corrigenda.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-errata"
+  },
+  "doc-example": {
+    "description": "An illustration of a key concept of the work, such as a code listing, case study or problem.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-example"
+  },
+  "doc-footnote": {
+    "description": "Ancillary information, such as a citation or commentary, that provides additional context to a referenced passage of text.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-footnote"
+  },
+  "doc-foreword": {
+    "description": "An introductory section that precedes the work, typically not written by the author of the work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-foreword"
+  },
+  "doc-glossary": {
+    "description": "A brief dictionary of new, uncommon, or specialized terms used in the content.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-glossary"
+  },
+  "doc-glossref": {
+    "description": "A reference to a glossary definition.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-glossref"
+  },
+  "doc-index": {
+    "description": "A navigational aid that provides a detailed list of links to key subjects, names and other important topics covered in the work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-index"
+  },
+  "doc-introduction": {
+    "description": "A preliminary section that typically introduces the scope or nature of the work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-introduction"
+  },
+  "doc-noteref": {
+    "description": "A reference to a footnote or endnote, typically appearing as a superscripted number or symbol in the main body of text.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-noteref"
+  },
+  "doc-notice": {
+    "description": "Notifies the user of consequences that might arise from an action or event. Examples include warnings, cautions and dangers.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-notice"
+  },
+  "doc-pagebreak": {
+    "description": "A separator denoting the position before which a break occurs between two contiguous pages in a statically paginated version of the content.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-pagebreak"
+  },
+  "doc-pagefooter": {
+    "description": "A section of text appearing at the bottom of a page that provides context about the current work and location within it. The page footer is distinct from the body text and normally follows a repeating template that contains (possibly truncated) items such as the document title, current section, author name(s), and page number.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-pagefooter"
+  },
+  "doc-pageheader": {
+    "description": "A section of text appearing at the top of a page that provides context about the current work and location within it. The page header is distinct from the body text and normally follows a repeating template that contains (possibly truncated) items such as the document title, current section, author name(s), and page number.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-pageheader"
+  },
+  "doc-pagelist": {
+    "description": "A navigational aid that provides a list of links to the page breaks in the content.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-pagelist"
+  },
+  "doc-part": {
+    "description": "A major structural division in a work that contains a set of related sections dealing with a particular subject, narrative arc, or similar encapsulated theme.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-part"
+  },
+  "doc-preface": {
+    "description": "An introductory section that precedes the work, typically written by the author of the work.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-preface"
+  },
+  "doc-prologue": {
+    "description": "An introductory section that sets the background to a work, typically part of the narrative.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-prologue"
+  },
+  "doc-pullquote": {
+    "description": "A distinctively placed or highlighted quotation from the current content designed to draw attention to a topic or highlight a key point.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-pullquote"
+  },
+  "doc-qna": {
+    "description": "A section of content structured as a series of questions and answers, such as an interview or list of frequently asked questions.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-qna"
+  },
+  "doc-subtitle": {
+    "description": "An explanatory or alternate title for the work, or a section or component within it.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-subtitle"
+  },
+  "doc-tip": {
+    "description": "Helpful information that clarifies some aspect of the content or assists in its comprehension.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-tip"
+  },
+  "doc-toc": {
+    "description": "A navigational aid that provides an ordered list of links to the major sectional headings in the content. A table of contents could cover an entire work or only a smaller section of it.",
+    "specLink": "https://w3c.github.io/dpub-aria/#doc-toc"
+  },
+  "graphics-document": {
+    "description": "A type of [`document`](https://w3c.github.io/aria/#document) in which the visual appearance or layout of content conveys meaning.",
+    "specLink": "https://w3c.github.io/graphics-aria/#graphics-document"
+  },
+  "graphics-object": {
+    "description": "A section of a [`graphics-document`](https://w3c.github.io/graphics-aria/#graphics-document) that represents a distinct object or sub-component with semantic meaning. A graphical object may itself have nested sub-components.",
+    "specLink": "https://w3c.github.io/graphics-aria/#graphics-object"
+  },
+  "graphics-symbol": {
+    "description": "A graphical object used to convey a simple meaning or category, where the meaning is more important than the particular visual appearance. It may be a component of a larger structured graphic such as a chart or map. The symbol itself is an atomic object; children are presentational.",
+    "specLink": "https://w3c.github.io/graphics-aria/#graphics-symbol"
   }
 }
