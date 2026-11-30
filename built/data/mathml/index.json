@@ -1,0 +1,606 @@
+{
+  "globalAttributes": {
+    "autofocus": {
+      "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
+      "description": "Automatically focus the element when the page is loaded",
+      "type": "boolean | \"\" | \"autofocus\"",
+      "boolean": true,
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-autofocus"
+    },
+    "class": {
+      "typeDescription": "[Set of space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#set-of-space-separated-tokens)",
+      "description": "Classes to which the element belongs",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-class"
+    },
+    "dir": {
+      "typeDescription": "The dir attribute, if present, must be an ASCII case-insensitive match to ltr or rtl.",
+      "type": "\"ltr\" | \"rtl\" | (string & {})",
+      "keywords": [
+        "ltr",
+        "rtl"
+      ],
+      "open": true,
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-dir"
+    },
+    "displaystyle": {
+      "typeDescription": "The displaystyle attribute, if present, must have a value that is a boolean.",
+      "type": "\"true\" | \"false\" | (string & {})",
+      "keywords": [
+        "true",
+        "false"
+      ],
+      "open": true,
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-displaystyle"
+    },
+    "id": {
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
+      "description": "The element's [ID](https://dom.spec.whatwg.org/#concept-id)",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-id"
+    },
+    "mathbackground": {
+      "typeDescription": "The mathcolor and mathbackground attributes, if present, must have a value that is a `<color>`.",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mathbackground"
+    },
+    "mathcolor": {
+      "typeDescription": "The mathcolor and mathbackground attributes, if present, must have a value that is a `<color>`.",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mathcolor"
+    },
+    "mathsize": {
+      "typeDescription": "The mathsize attribute, if present, must have a value that is a valid `<length-percentage>`.",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mathsize"
+    },
+    "nonce": {
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
+      "description": "Cryptographic nonce used in Content Security Policy checks [[CSP]](https://html.spec.whatwg.org/multipage/references.html#refsCSP)",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-nonce"
+    },
+    "scriptlevel": {
+      "typeDescription": "The scriptlevel attribute, if present, must have value +`<U>`, -`<U>` or `<U>` where `<U>` is an unsigned-integer.",
+      "type": "number | `${number}`",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-scriptlevel"
+    },
+    "style": {
+      "typeDescription": "CSS declarations",
+      "description": "Presentational and formatting instructions",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-style"
+    },
+    "tabindex": {
+      "typeDescription": "[Valid integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-integer)",
+      "description": "Whether the element is [focusable](https://html.spec.whatwg.org/multipage/interaction.html#focusable) and [sequentially focusable](https://html.spec.whatwg.org/multipage/interaction.html#sequentially-focusable), and the relative order of the element for the purposes of [sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation)",
+      "type": "number | `${number}`",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-tabindex"
+    },
+    "intent": {
+      "typeDescription": "The attributes intent and arg are reserved as valid attributes.",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-intent"
+    },
+    "arg": {
+      "typeDescription": "The attributes intent and arg are reserved as valid attributes.",
+      "type": "string",
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-arg"
+    }
+  },
+  "tagToAttributes": {
+    "math": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-math",
+      "specificAttributes": {
+        "display": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-display"
+          ],
+          "typeDescription": "The display attribute, if present, must be an ASCII case-insensitive match to block or inline.",
+          "type": "\"block\" | \"inline\" | (string & {})",
+          "keywords": [
+            "block",
+            "inline"
+          ],
+          "open": true
+        },
+        "alttext": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-alttext"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the alttext attribute.",
+          "type": "string"
+        }
+      }
+    },
+    "mtext": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mtext",
+      "specificAttributes": {}
+    },
+    "mi": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mi",
+      "specificAttributes": {
+        "mathvariant": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-mathvariant"
+          ],
+          "typeDescription": "The mathvariant attribute, if present, must be an ASCII case-insensitive match of normal.",
+          "type": "\"normal\" | (string & {})",
+          "keywords": [
+            "normal"
+          ],
+          "open": true
+        }
+      }
+    },
+    "mn": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mn",
+      "specificAttributes": {}
+    },
+    "mo": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mo",
+      "specificAttributes": {
+        "form": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-form"
+          ],
+          "typeDescription": "The corresponding form attribute on the mo element, if present, must be an ASCII case-insensitive match to one of these values.",
+          "type": "\"infix\" | \"prefix\" | \"postfix\" | (string & {})",
+          "keywords": [
+            "infix",
+            "prefix",
+            "postfix"
+          ],
+          "open": true
+        },
+        "fence": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-fence"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the fence and separator attributes.",
+          "type": "string"
+        },
+        "separator": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-separator"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the fence and separator attributes.",
+          "type": "string"
+        },
+        "lspace": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-lspace-0"
+          ],
+          "typeDescription": "The lspace, rspace, minsize and maxsize attributes on the mo element, if present, must be a `<length-percentage>`.",
+          "type": "string"
+        },
+        "rspace": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-rspace-0"
+          ],
+          "typeDescription": "The lspace, rspace, minsize and maxsize attributes on the mo element, if present, must be a `<length-percentage>`.",
+          "type": "string"
+        },
+        "stretchy": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-stretchy-0"
+          ],
+          "typeDescription": "The corresponding stretchy, symmetric, largeop, movablelimits attributes on the mo element, if present, must be a boolean.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "symmetric": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-symmetric-0"
+          ],
+          "typeDescription": "The corresponding stretchy, symmetric, largeop, movablelimits attributes on the mo element, if present, must be a boolean.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "maxsize": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-maxsize-0"
+          ],
+          "typeDescription": "The lspace, rspace, minsize and maxsize attributes on the mo element, if present, must be a `<length-percentage>`.",
+          "type": "string"
+        },
+        "minsize": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-minsize-0"
+          ],
+          "typeDescription": "The lspace, rspace, minsize and maxsize attributes on the mo element, if present, must be a `<length-percentage>`.",
+          "type": "string"
+        },
+        "largeop": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-largeop-0"
+          ],
+          "typeDescription": "The corresponding stretchy, symmetric, largeop, movablelimits attributes on the mo element, if present, must be a boolean.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "movablelimits": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-movablelimits-0"
+          ],
+          "typeDescription": "The corresponding stretchy, symmetric, largeop, movablelimits attributes on the mo element, if present, must be a boolean.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        }
+      }
+    },
+    "mspace": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mspace",
+      "specificAttributes": {
+        "width": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mspace-width"
+          ],
+          "typeDescription": "The width, height, depth, if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "height": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mspace-height"
+          ],
+          "typeDescription": "The width, height, depth, if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "depth": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mspace-depth"
+          ],
+          "typeDescription": "The width, height, depth, if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        }
+      }
+    },
+    "ms": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-ms",
+      "specificAttributes": {}
+    },
+    "mrow": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mrow",
+      "specificAttributes": {}
+    },
+    "mfrac": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mfrac",
+      "specificAttributes": {
+        "linethickness": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-linethickness"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "msqrt": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-msqrt",
+      "specificAttributes": {}
+    },
+    "mroot": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mroot",
+      "specificAttributes": {}
+    },
+    "mstyle": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mstyle",
+      "specificAttributes": {}
+    },
+    "merror": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-merror",
+      "specificAttributes": {}
+    },
+    "mpadded": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mpadded",
+      "specificAttributes": {
+        "width": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mpadded-width"
+          ],
+          "typeDescription": "The width, height, depth, lspace and voffset if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "height": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mpadded-height"
+          ],
+          "typeDescription": "The width, height, depth, lspace and voffset if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "depth": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mpadded-depth"
+          ],
+          "typeDescription": "The width, height, depth, lspace and voffset if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "lspace": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mpadded-lspace"
+          ],
+          "typeDescription": "The width, height, depth, lspace and voffset if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        },
+        "voffset": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#attribute-mpadded-voffset"
+          ],
+          "typeDescription": "The width, height, depth, lspace and voffset if present, must have a value that is a valid `<length-percentage>`.",
+          "type": "string"
+        }
+      }
+    },
+    "mphantom": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mphantom",
+      "specificAttributes": {}
+    },
+    "msub": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-msub",
+      "specificAttributes": {}
+    },
+    "msup": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-msup",
+      "specificAttributes": {}
+    },
+    "msubsup": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-msubsup",
+      "specificAttributes": {}
+    },
+    "munder": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-munder",
+      "specificAttributes": {
+        "accent": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accent"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "accentunder": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accentunder"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        }
+      }
+    },
+    "mover": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mover",
+      "specificAttributes": {
+        "accent": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accent"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "accentunder": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accentunder"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        }
+      }
+    },
+    "munderover": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-munderover",
+      "specificAttributes": {
+        "accent": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accent"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        },
+        "accentunder": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-accentunder"
+          ],
+          "typeDescription": "accent, accentunder attributes, if present, must have values that are booleans.",
+          "type": "\"true\" | \"false\" | (string & {})",
+          "keywords": [
+            "true",
+            "false"
+          ],
+          "open": true
+        }
+      }
+    },
+    "mmultiscripts": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mmultiscripts",
+      "specificAttributes": {}
+    },
+    "mprescripts": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mprescripts",
+      "specificAttributes": {}
+    },
+    "mtable": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mtable",
+      "specificAttributes": {}
+    },
+    "mtr": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mtr",
+      "specificAttributes": {}
+    },
+    "mtd": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-mtd",
+      "specificAttributes": {
+        "columnspan": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-columnspan"
+          ],
+          "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer) greater than zero",
+          "description": "Number of columns that the cell is to span",
+          "type": "number | `${number}`"
+        },
+        "rowspan": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-rowspan"
+          ],
+          "typeDescription": "[Valid non-negative integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer)",
+          "description": "Number of rows that the cell is to span",
+          "type": "number | `${number}`"
+        }
+      }
+    },
+    "a": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-a",
+      "specificAttributes": {
+        "href": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-href"
+          ],
+          "typeDescription": "[Valid URL potentially surrounded by spaces](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-url-potentially-surrounded-by-spaces)",
+          "description": "Address of the [hyperlink](https://html.spec.whatwg.org/multipage/links.html#hyperlink)",
+          "type": "string"
+        },
+        "target": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-target"
+          ],
+          "typeDescription": "[Valid navigable target name or keyword](https://html.spec.whatwg.org/multipage/document-sequences.html#valid-navigable-target-name-or-keyword)",
+          "description": "[Navigable](https://html.spec.whatwg.org/multipage/document-sequences.html#navigable) for [hyperlink](https://html.spec.whatwg.org/multipage/links.html#hyperlink) [navigation](https://html.spec.whatwg.org/multipage/browsing-the-web.html#navigate)",
+          "type": "string"
+        },
+        "download": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-download"
+          ],
+          "typeDescription": "Text",
+          "description": "Whether to download the resource instead of navigating to it, and its filename if so",
+          "type": "string"
+        },
+        "ping": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-ping"
+          ],
+          "typeDescription": "[Set of space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#set-of-space-separated-tokens) consisting of [valid non-empty URLs](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-non-empty-url)",
+          "description": "[URLs](https://url.spec.whatwg.org/#concept-url) to ping",
+          "type": "string"
+        },
+        "rel": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-rel"
+          ],
+          "typeDescription": "[Unordered set of unique space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#unordered-set-of-unique-space-separated-tokens)",
+          "description": "Relationship between the location in the document containing the [hyperlink](https://html.spec.whatwg.org/multipage/links.html#hyperlink) and the destination resource",
+          "type": "string"
+        },
+        "hreflang": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-hreflang"
+          ],
+          "typeDescription": "Valid BCP 47 language tag",
+          "description": "Language of the linked resource",
+          "type": "string"
+        },
+        "type": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-type"
+          ],
+          "typeDescription": "[Valid MIME type string](https://mimesniff.spec.whatwg.org/#valid-mime-type)",
+          "description": "Hint for the type of the referenced resource",
+          "type": "string"
+        },
+        "referrerpolicy": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-referrerpolicy"
+          ],
+          "typeDescription": "[Referrer policy](https://w3c.github.io/webappsec-referrer-policy/#referrer-policy)",
+          "description": "[Referrer policy](https://w3c.github.io/webappsec-referrer-policy/#referrer-policy) for [fetches](https://fetch.spec.whatwg.org/#concept-fetch) initiated by the element",
+          "type": "string"
+        }
+      }
+    },
+    "maction": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-maction",
+      "specificAttributes": {
+        "actiontype": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-actiontype"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the actiontype and selection attributes.",
+          "type": "string"
+        },
+        "selection": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-selection"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the actiontype and selection attributes.",
+          "type": "string"
+        }
+      }
+    },
+    "semantics": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-semantics",
+      "specificAttributes": {}
+    },
+    "annotation": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-annotation",
+      "specificAttributes": {
+        "encoding": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-encoding"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the encoding attribute.",
+          "type": "string"
+        }
+      }
+    },
+    "annotation-xml": {
+      "specLink": "https://w3c.github.io/mathml-core/#dfn-annotation-xml",
+      "specificAttributes": {
+        "encoding": {
+          "specLinks": [
+            "https://w3c.github.io/mathml-core/#dfn-encoding"
+          ],
+          "typeDescription": "This specification does not define any observable behavior that is specific to the encoding attribute.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

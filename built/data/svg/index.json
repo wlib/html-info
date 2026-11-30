@@ -1,0 +1,4927 @@
+{
+  "globalAttributes": {
+    "fill": {
+      "typeDescription": "`<paint>`",
+      "type": "\"none\" | \"child\" | number | (string & {})",
+      "keywords": [
+        "none",
+        "child"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#FillProperty"
+    },
+    "transform": {
+      "typeDescription": "`none | <transform-list>`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/coords.html#TransformProperty"
+    },
+    "alignment-baseline": {
+      "typeDescription": "`baseline | <baseline-metric>`",
+      "type": "\"baseline\" | \"text-bottom\" | \"alphabetic\" | \"ideographic\" | \"middle\" | \"central\" | \"mathematical\" | \"hanging\" | \"text-top\" | (string & {})",
+      "keywords": [
+        "baseline",
+        "text-bottom",
+        "alphabetic",
+        "ideographic",
+        "middle",
+        "central",
+        "mathematical",
+        "hanging",
+        "text-top"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#AlignmentBaselineProperty"
+    },
+    "baseline-shift": {
+      "typeDescription": "`<length-percentage> | sub | super | top | center | bottom`",
+      "type": "\"sub\" | \"super\" | \"top\" | \"center\" | \"bottom\" | number | (string & {})",
+      "keywords": [
+        "sub",
+        "super",
+        "top",
+        "center",
+        "bottom"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#BaselineShiftProperty"
+    },
+    "clip-path": {
+      "typeDescription": "`<clip-source> | [ <basic-shape> || <geometry-box> ] | none`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/css-masking-1/#the-clip-path"
+    },
+    "clip-rule": {
+      "typeDescription": "`nonzero | evenodd`",
+      "type": "\"nonzero\" | \"evenodd\" | (string & {})",
+      "keywords": [
+        "nonzero",
+        "evenodd"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/css-masking-1/#the-clip-rule"
+    },
+    "color": {
+      "typeDescription": "`<color>`",
+      "type": "\"transparent\" | \"currentColor\" | number | (string & {})",
+      "keywords": [
+        "transparent",
+        "currentColor"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#ColorProperty"
+    },
+    "color-interpolation": {
+      "typeDescription": "`auto | sRGB | linearRGB | <color-interpolation-method>`",
+      "type": "\"auto\" | \"sRGB\" | \"linearRGB\" | number | (string & {})",
+      "keywords": [
+        "auto",
+        "sRGB",
+        "linearRGB"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#ColorInterpolationProperty"
+    },
+    "color-interpolation-filters": {
+      "typeDescription": "`auto | sRGB | linearRGB`",
+      "type": "\"auto\" | \"sRGB\" | \"linearRGB\" | (string & {})",
+      "keywords": [
+        "auto",
+        "sRGB",
+        "linearRGB"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/filter-effects/#ColorInterpolationFiltersProperty"
+    },
+    "cursor": {
+      "typeDescription": "`[<cursor-image>,]* <cursor-predefined>`",
+      "type": "number | string",
+      "specLink": "https://www.w3.org/TR/css-ui-3/#cursor"
+    },
+    "direction": {
+      "typeDescription": "`ltr | rtl`",
+      "type": "\"ltr\" | \"rtl\" | (string & {})",
+      "keywords": [
+        "ltr",
+        "rtl"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#DirectionProperty"
+    },
+    "display": {
+      "typeDescription": "`[ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | grid-lanes | inline-grid-lanes | <display-outside> || [ <display-inside> | math ]`",
+      "type": "\"table-row-group\" | \"table-header-group\" | \"table-footer-group\" | \"table-row\" | \"table-cell\" | \"table-column-group\" | \"table-column\" | \"table-caption\" | \"ruby-base\" | \"ruby-text\" | \"ruby-base-container\" | \"ruby-text-container\" | \"contents\" | \"none\" | \"inline-block\" | \"inline-table\" | \"inline-flex\" | \"inline-grid\" | \"grid-lanes\" | \"inline-grid-lanes\" | number | (string & {})",
+      "keywords": [
+        "table-row-group",
+        "table-header-group",
+        "table-footer-group",
+        "table-row",
+        "table-cell",
+        "table-column-group",
+        "table-column",
+        "table-caption",
+        "ruby-base",
+        "ruby-text",
+        "ruby-base-container",
+        "ruby-text-container",
+        "contents",
+        "none",
+        "inline-block",
+        "inline-table",
+        "inline-flex",
+        "inline-grid",
+        "grid-lanes",
+        "inline-grid-lanes"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/render.html#VisibilityControl"
+    },
+    "dominant-baseline": {
+      "typeDescription": "`auto | <baseline-metric>`",
+      "type": "\"auto\" | \"text-bottom\" | \"alphabetic\" | \"ideographic\" | \"middle\" | \"central\" | \"mathematical\" | \"hanging\" | \"text-top\" | (string & {})",
+      "keywords": [
+        "auto",
+        "text-bottom",
+        "alphabetic",
+        "ideographic",
+        "middle",
+        "central",
+        "mathematical",
+        "hanging",
+        "text-top"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#DominantBaselineProperty"
+    },
+    "fill-opacity": {
+      "typeDescription": "`<'opacity'>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#FillOpacityProperty"
+    },
+    "fill-rule": {
+      "typeDescription": "`nonzero | evenodd`",
+      "type": "\"nonzero\" | \"evenodd\" | (string & {})",
+      "keywords": [
+        "nonzero",
+        "evenodd"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#FillRuleProperty"
+    },
+    "filter": {
+      "typeDescription": "`none | <filter-value-list>`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/filter-effects/#FilterProperty"
+    },
+    "flood-color": {
+      "typeDescription": "`<color>`",
+      "type": "\"transparent\" | \"currentColor\" | number | (string & {})",
+      "keywords": [
+        "transparent",
+        "currentColor"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/filter-effects/#FloodColorProperty"
+    },
+    "flood-opacity": {
+      "typeDescription": "`<'opacity'>`",
+      "type": "number | string",
+      "specLink": "https://drafts.csswg.org/filter-effects/#FloodOpacityProperty"
+    },
+    "font-family": {
+      "typeDescription": "`[ <font-family-name> | <generic-font-family> ]#`",
+      "type": "number | string",
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-family-prop"
+    },
+    "font-size": {
+      "typeDescription": "`<absolute-size> | <relative-size> | <length-percentage [0,∞]> | math`",
+      "type": "\"xx-small\" | \"x-small\" | \"small\" | \"medium\" | \"large\" | \"x-large\" | \"xx-large\" | \"xxx-large\" | \"larger\" | \"smaller\" | \"math\" | number | (string & {})",
+      "keywords": [
+        "xx-small",
+        "x-small",
+        "small",
+        "medium",
+        "large",
+        "x-large",
+        "xx-large",
+        "xxx-large",
+        "larger",
+        "smaller",
+        "math"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-size-prop"
+    },
+    "font-size-adjust": {
+      "typeDescription": "`none | [ ex-height | cap-height | ch-width | ic-width | ic-height ]? [ from-font | <number [0,∞]> ]`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-size-adjust-prop"
+    },
+    "font-stretch": {
+      "typeDescription": "`normal | <percentage [0,∞]> | ultra-condensed | extra-condensed | condensed | semi-condensed | semi-expanded | expanded | extra-expanded | ultra-expanded`",
+      "type": "\"normal\" | \"ultra-condensed\" | \"extra-condensed\" | \"condensed\" | \"semi-condensed\" | \"semi-expanded\" | \"expanded\" | \"extra-expanded\" | \"ultra-expanded\" | number | (string & {})",
+      "keywords": [
+        "normal",
+        "ultra-condensed",
+        "extra-condensed",
+        "condensed",
+        "semi-condensed",
+        "semi-expanded",
+        "expanded",
+        "extra-expanded",
+        "ultra-expanded"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-stretch-prop"
+    },
+    "font-style": {
+      "typeDescription": "`normal | italic | left | right | oblique <angle [-90deg,90deg]>?`",
+      "type": "\"normal\" | \"italic\" | \"left\" | \"right\" | number | (string & {})",
+      "keywords": [
+        "normal",
+        "italic",
+        "left",
+        "right"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-style-prop"
+    },
+    "font-variant": {
+      "typeDescription": "`normal | none | [ [ <common-lig-values> || <discretionary-lig-values> || <historical-lig-values> || <contextual-alt-values> ] || [ small-caps | all-small-caps | petite-caps | all-petite-caps | unicase | titling-caps ] || [ stylistic(<font-feature-value-name>) || historical-forms || styleset(<font-feature-value-name>#) || character-variant(<font-feature-value-name>#) || swash(<font-feature-value-name>) || ornaments(<font-feature-value-name>) || annotation(<font-feature-value-name>) ] || [ <numeric-figure-values> || <numeric-spacing-values> || <numeric-fraction-values> || ordinal || slashed-zero ] || [ <east-asian-variant-values> || <east-asian-width-values> || ruby ] || [ sub | super ] || [ text | emoji | unicode ] ]`",
+      "type": "\"normal\" | \"none\" | number | (string & {})",
+      "keywords": [
+        "normal",
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#propdef-font-variant"
+    },
+    "font-weight": {
+      "typeDescription": "`<font-weight-absolute> | bolder | lighter`",
+      "type": "\"normal\" | \"bold\" | \"bolder\" | \"lighter\" | number | (string & {})",
+      "keywords": [
+        "normal",
+        "bold",
+        "bolder",
+        "lighter"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-fonts-3/#font-weight-prop"
+    },
+    "glyph-orientation-vertical": {
+      "typeDescription": "`auto | 0deg | 90deg | 0 | 90`",
+      "type": "\"auto\" | number | (string & {})",
+      "keywords": [
+        "auto"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#GlyphOrientationVerticalProperty"
+    },
+    "image-rendering": {
+      "typeDescription": "`auto | smooth | high-quality | pixelated | crisp-edges`",
+      "type": "\"auto\" | \"smooth\" | \"high-quality\" | \"pixelated\" | \"crisp-edges\" | (string & {})",
+      "keywords": [
+        "auto",
+        "smooth",
+        "high-quality",
+        "pixelated",
+        "crisp-edges"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#ImageRenderingProperty"
+    },
+    "letter-spacing": {
+      "typeDescription": "`normal | <length-percentage>`",
+      "type": "\"normal\" | number | (string & {})",
+      "keywords": [
+        "normal"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-text-3/#letter-spacing-property"
+    },
+    "lighting-color": {
+      "typeDescription": "`<color>`",
+      "type": "\"transparent\" | \"currentColor\" | number | (string & {})",
+      "keywords": [
+        "transparent",
+        "currentColor"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/filter-effects/#LightingColorProperty"
+    },
+    "marker-end": {
+      "typeDescription": "`none | <marker-ref>`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#MarkerEndProperty"
+    },
+    "marker-mid": {
+      "typeDescription": "`none | <marker-ref>`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#MarkerMidProperty"
+    },
+    "marker-start": {
+      "typeDescription": "`none | <marker-ref>`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#MarkerStartProperty"
+    },
+    "mask": {
+      "typeDescription": "`<mask-layer>#`",
+      "type": "number | string",
+      "specLink": "https://drafts.csswg.org/css-masking-1/#propdef-mask"
+    },
+    "mask-type": {
+      "typeDescription": "`luminance | alpha`",
+      "type": "\"luminance\" | \"alpha\" | (string & {})",
+      "keywords": [
+        "luminance",
+        "alpha"
+      ],
+      "open": true,
+      "specLink": "https://drafts.csswg.org/css-masking-1/#propdef-mask-type"
+    },
+    "opacity": {
+      "typeDescription": "`<opacity-value>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/render.html#ObjectAndGroupOpacityProperties"
+    },
+    "overflow": {
+      "typeDescription": "`<'overflow-block'>{1,2}`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/render.html#OverflowAndClipProperties"
+    },
+    "paint-order": {
+      "typeDescription": "`normal | [ fill || stroke || markers ]`",
+      "type": "\"normal\" | number | (string & {})",
+      "keywords": [
+        "normal"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#PaintOrderProperty"
+    },
+    "pointer-events": {
+      "typeDescription": "`auto | bounding-box | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | none`",
+      "type": "\"auto\" | \"bounding-box\" | \"visiblePainted\" | \"visibleFill\" | \"visibleStroke\" | \"visible\" | \"painted\" | \"fill\" | \"stroke\" | \"all\" | \"none\" | (string & {})",
+      "keywords": [
+        "auto",
+        "bounding-box",
+        "visiblePainted",
+        "visibleFill",
+        "visibleStroke",
+        "visible",
+        "painted",
+        "fill",
+        "stroke",
+        "all",
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/interact.html#PointerEventsProperty"
+    },
+    "shape-rendering": {
+      "typeDescription": "`auto | optimizeSpeed | crispEdges | geometricPrecision`",
+      "type": "\"auto\" | \"optimizeSpeed\" | \"crispEdges\" | \"geometricPrecision\" | (string & {})",
+      "keywords": [
+        "auto",
+        "optimizeSpeed",
+        "crispEdges",
+        "geometricPrecision"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#ShapeRenderingProperty"
+    },
+    "stop-color": {
+      "typeDescription": "`<'color'>`",
+      "type": "\"transparent\" | \"currentColor\" | number | (string & {})",
+      "keywords": [
+        "transparent",
+        "currentColor"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#StopColorProperty"
+    },
+    "stop-opacity": {
+      "typeDescription": "`<'opacity'>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#StopOpacityProperty"
+    },
+    "stroke": {
+      "typeDescription": "`<paint>`",
+      "type": "\"none\" | \"child\" | number | (string & {})",
+      "keywords": [
+        "none",
+        "child"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeProperty"
+    },
+    "stroke-dasharray": {
+      "typeDescription": "`none | [<length-percentage> | <number>]+#`",
+      "type": "\"none\" | number | (string & {})",
+      "keywords": [
+        "none"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeDasharrayProperty"
+    },
+    "stroke-dashoffset": {
+      "typeDescription": "`<length-percentage> | <number>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeDashoffsetProperty"
+    },
+    "stroke-linecap": {
+      "typeDescription": "`butt | round | square`",
+      "type": "\"butt\" | \"round\" | \"square\" | (string & {})",
+      "keywords": [
+        "butt",
+        "round",
+        "square"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeLinecapProperty"
+    },
+    "stroke-linejoin": {
+      "typeDescription": "`[ crop | arcs | miter ] || [ bevel | round | fallback ]`",
+      "type": "\"crop\" | \"arcs\" | \"round\" | \"fallback\" | number | (string & {})",
+      "keywords": [
+        "crop",
+        "arcs",
+        "round",
+        "fallback"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeLinejoinProperty"
+    },
+    "stroke-miterlimit": {
+      "typeDescription": "`<number>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeMiterlimitProperty"
+    },
+    "stroke-opacity": {
+      "typeDescription": "`<'opacity'>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeOpacityProperty"
+    },
+    "stroke-width": {
+      "typeDescription": "`[ <length-percentage> | <line-width> | <number> ]#`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#StrokeWidthProperty"
+    },
+    "text-anchor": {
+      "typeDescription": "`start | middle | end`",
+      "type": "\"start\" | \"middle\" | \"end\" | (string & {})",
+      "keywords": [
+        "start",
+        "middle",
+        "end"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextAnchorProperty"
+    },
+    "text-decoration": {
+      "typeDescription": "`<'text-decoration-line'> || <'text-decoration-thickness'> || <'text-decoration-style'> || <'text-decoration-color'>`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextDecorationProperties"
+    },
+    "text-overflow": {
+      "typeDescription": "`[ clip | ellipsis | <string> | fade | <fade()> ]{1,2}`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextOverflowProperty"
+    },
+    "text-rendering": {
+      "typeDescription": "`auto | optimizeSpeed | optimizeLegibility | geometricPrecision`",
+      "type": "\"auto\" | \"optimizeSpeed\" | \"optimizeLegibility\" | \"geometricPrecision\" | (string & {})",
+      "keywords": [
+        "auto",
+        "optimizeSpeed",
+        "optimizeLegibility",
+        "geometricPrecision"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#TextRenderingProperty"
+    },
+    "transform-origin": {
+      "typeDescription": "`[ left | center | right | top | bottom | <length-percentage> ] | [ left | center | right | <length-percentage> ] [ top | center | bottom | <length-percentage> ] <length>? | [ [ center | left | right ] && [ center | top | bottom ] ] <length>?`",
+      "type": "number | string",
+      "specLink": "https://drafts.csswg.org/css-transforms/#transform-origin-property"
+    },
+    "unicode-bidi": {
+      "typeDescription": "`normal | embed | isolate | bidi-override | isolate-override | plaintext`",
+      "type": "\"normal\" | \"embed\" | \"isolate\" | \"bidi-override\" | \"isolate-override\" | \"plaintext\" | (string & {})",
+      "keywords": [
+        "normal",
+        "embed",
+        "isolate",
+        "bidi-override",
+        "isolate-override",
+        "plaintext"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-writing-modes-3/#unicode-bidi"
+    },
+    "vector-effect": {
+      "typeDescription": "`none | non-scaling-stroke | non-scaling-size | non-rotation | fixed-position`",
+      "type": "\"none\" | \"non-scaling-stroke\" | \"non-scaling-size\" | \"non-rotation\" | \"fixed-position\" | (string & {})",
+      "keywords": [
+        "none",
+        "non-scaling-stroke",
+        "non-scaling-size",
+        "non-rotation",
+        "fixed-position"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/coords.html#VectorEffectProperty"
+    },
+    "visibility": {
+      "typeDescription": "`visible | hidden | force-hidden | collapse`",
+      "type": "\"visible\" | \"hidden\" | \"force-hidden\" | \"collapse\" | (string & {})",
+      "keywords": [
+        "visible",
+        "hidden",
+        "force-hidden",
+        "collapse"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/render.html#VisibilityControl"
+    },
+    "white-space": {
+      "typeDescription": "`normal | pre | pre-wrap | pre-line | <'white-space-collapse'> || <'text-wrap-mode'> || <'white-space-trim'>`",
+      "type": "\"normal\" | \"pre\" | \"pre-wrap\" | \"pre-line\" | number | (string & {})",
+      "keywords": [
+        "normal",
+        "pre",
+        "pre-wrap",
+        "pre-line"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-text-3/#white-space-property"
+    },
+    "word-spacing": {
+      "typeDescription": "`normal | <length-percentage>`",
+      "type": "\"normal\" | number | (string & {})",
+      "keywords": [
+        "normal"
+      ],
+      "open": true,
+      "specLink": "https://www.w3.org/TR/css-text-3/#word-spacing-property"
+    },
+    "writing-mode": {
+      "typeDescription": "`horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`",
+      "type": "\"horizontal-tb\" | \"vertical-rl\" | \"vertical-lr\" | \"sideways-rl\" | \"sideways-lr\" | (string & {})",
+      "keywords": [
+        "horizontal-tb",
+        "vertical-rl",
+        "vertical-lr",
+        "sideways-rl",
+        "sideways-lr"
+      ],
+      "open": true,
+      "specLink": "https://svgwg.org/svg2-draft/text.html#WritingModeProperty"
+    },
+    "autofocus": {
+      "typeDescription": "[Boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute)",
+      "type": "boolean | \"\" | \"autofocus\"",
+      "description": "Automatically focus the element when the page is loaded",
+      "boolean": true,
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#SVGElementAutofocusAttribute"
+    },
+    "class": {
+      "typeDescription": "[Set of space-separated tokens](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#set-of-space-separated-tokens)",
+      "type": "string",
+      "description": "Classes to which the element belongs",
+      "specLink": "https://svgwg.org/svg2-draft/styling.html#ClassAttribute"
+    },
+    "id": {
+      "typeDescription": "[Text](https://html.spec.whatwg.org/multipage/dom.html#attribute-text)",
+      "type": "string",
+      "description": "The element's [ID](https://dom.spec.whatwg.org/#concept-id)",
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#IDAttribute"
+    },
+    "lang": {
+      "typeDescription": "Valid BCP 47 language tag or the empty string",
+      "type": "string",
+      "description": "[Language](https://html.spec.whatwg.org/multipage/dom.html#language) of the element",
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#LangAttribute"
+    },
+    "style": {
+      "typeDescription": "CSS declarations",
+      "type": "string",
+      "description": "Presentational and formatting instructions",
+      "specLink": "https://svgwg.org/svg2-draft/styling.html#StyleAttribute"
+    },
+    "tabindex": {
+      "typeDescription": "[Valid integer](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-integer)",
+      "type": "number | `${number}`",
+      "description": "Whether the element is [focusable](https://html.spec.whatwg.org/multipage/interaction.html#focusable) and [sequentially focusable](https://html.spec.whatwg.org/multipage/interaction.html#sequentially-focusable), and the relative order of the element for the purposes of [sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation)",
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#SVGElementTabindexAttribute"
+    },
+    "xml:space": {
+      "typeDescription": "`(see below)`",
+      "type": "number | string",
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#XMLSpaceAttribute",
+      "deprecated": true
+    }
+  },
+  "tagToAttributes": {
+    "a": {
+      "specLink": "https://svgwg.org/svg2-draft/linking.html#AElement",
+      "specificAttributes": {
+        "download": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementDownloadAttribute"
+          ],
+          "typeDescription": "`any value (if non-empty, value represents a suggested file name)`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "hreflang": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementHreflangAttribute"
+          ],
+          "typeDescription": "`A BCP 47 language tag string <[HTML]>`",
+          "type": "number | string"
+        },
+        "ping": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementPingAttribute"
+          ],
+          "typeDescription": "`space-separated valid non-empty URL tokens <[HTML]>`",
+          "type": "number | string"
+        },
+        "referrerpolicy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementReferrerpolicyAttribute"
+          ],
+          "typeDescription": "`A referrer policy string <[REFERRERPOLICY]>`",
+          "type": "number | string"
+        },
+        "rel": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementRelAttribute"
+          ],
+          "typeDescription": "`space-separated keyword tokens <[HTML]>`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "target": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementTargetAttribute"
+          ],
+          "typeDescription": "`_self | _parent | _top | _blank | <XML-Name>`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#AElementTypeAttribute"
+          ],
+          "typeDescription": "`A MIME type string <[HTML]>`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "animate": {
+      "specLink": "https://svgwg.org/specs/animations/#AnimateElement",
+      "specificAttributes": {
+        "accumulate": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AccumulateAttribute"
+          ],
+          "typeDescription": "`none | sum`",
+          "type": "\"none\" | \"sum\"",
+          "keywords": [
+            "none",
+            "sum"
+          ]
+        },
+        "additive": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AdditiveAttribute"
+          ],
+          "typeDescription": "`replace | sum`",
+          "type": "\"replace\" | \"sum\"",
+          "keywords": [
+            "replace",
+            "sum"
+          ]
+        },
+        "attributeName": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AttributeNameAttribute"
+          ],
+          "typeDescription": "`<Name> <[EBNF]>`",
+          "type": "number | string"
+        },
+        "begin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#BeginAttribute"
+          ],
+          "typeDescription": "`<begin-value-list>`",
+          "type": "number | string"
+        },
+        "by": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ByAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "calcMode": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#CalcModeAttribute"
+          ],
+          "typeDescription": "`discrete | linear | paced | spline`",
+          "type": "\"discrete\" | \"linear\" | \"paced\" | \"spline\"",
+          "keywords": [
+            "discrete",
+            "linear",
+            "paced",
+            "spline"
+          ]
+        },
+        "dur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#DurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media | indefinite`",
+          "type": "\"media\" | \"indefinite\" | number | (string & {})",
+          "keywords": [
+            "media",
+            "indefinite"
+          ],
+          "open": true
+        },
+        "end": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#EndAttribute"
+          ],
+          "typeDescription": "`<end-value-list>`",
+          "type": "number | string"
+        },
+        "fill": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FillAttribute"
+          ],
+          "typeDescription": "`freeze | remove`",
+          "type": "\"freeze\" | \"remove\"",
+          "keywords": [
+            "freeze",
+            "remove"
+          ]
+        },
+        "from": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FromAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#HrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "keySplines": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeySplinesAttribute"
+          ],
+          "typeDescription": "`<<control-point>> [; <<control-point>>]* ;?`",
+          "type": "number | string"
+        },
+        "keyTimes": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeyTimesAttribute"
+          ],
+          "typeDescription": "`<<number>> [; <<number>>]* ;?`",
+          "type": "number | string"
+        },
+        "max": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MaxAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "min": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MinAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "repeatCount": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatCountAttribute"
+          ],
+          "typeDescription": "`<<number>> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "repeatDur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatDurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "restart": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RestartAttribute"
+          ],
+          "typeDescription": "`always | whenNotActive | never`",
+          "type": "\"always\" | \"whenNotActive\" | \"never\"",
+          "keywords": [
+            "always",
+            "whenNotActive",
+            "never"
+          ]
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "to": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ToAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "values": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ValuesAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        }
+      }
+    },
+    "animateMotion": {
+      "specLink": "https://svgwg.org/specs/animations/#AnimateMotionElement",
+      "specificAttributes": {
+        "accumulate": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AccumulateAttribute"
+          ],
+          "typeDescription": "`none | sum`",
+          "type": "\"none\" | \"sum\"",
+          "keywords": [
+            "none",
+            "sum"
+          ]
+        },
+        "additive": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AdditiveAttribute"
+          ],
+          "typeDescription": "`replace | sum`",
+          "type": "\"replace\" | \"sum\"",
+          "keywords": [
+            "replace",
+            "sum"
+          ]
+        },
+        "begin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#BeginAttribute"
+          ],
+          "typeDescription": "`<begin-value-list>`",
+          "type": "number | string"
+        },
+        "by": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ByAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "calcMode": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#CalcModeAttribute"
+          ],
+          "typeDescription": "`discrete | linear | paced | spline`",
+          "type": "\"discrete\" | \"linear\" | \"paced\" | \"spline\"",
+          "keywords": [
+            "discrete",
+            "linear",
+            "paced",
+            "spline"
+          ]
+        },
+        "dur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#DurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media | indefinite`",
+          "type": "\"media\" | \"indefinite\" | number | (string & {})",
+          "keywords": [
+            "media",
+            "indefinite"
+          ],
+          "open": true
+        },
+        "end": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#EndAttribute"
+          ],
+          "typeDescription": "`<end-value-list>`",
+          "type": "number | string"
+        },
+        "fill": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FillAttribute"
+          ],
+          "typeDescription": "`freeze | remove`",
+          "type": "\"freeze\" | \"remove\"",
+          "keywords": [
+            "freeze",
+            "remove"
+          ]
+        },
+        "from": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FromAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#HrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "keyPoints": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeyPointsAttribute"
+          ],
+          "typeDescription": "`<<number>> [; <<number>>]* ;?`",
+          "type": "number | string"
+        },
+        "keySplines": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeySplinesAttribute"
+          ],
+          "typeDescription": "`<<control-point>> [; <<control-point>>]* ;?`",
+          "type": "number | string"
+        },
+        "keyTimes": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeyTimesAttribute"
+          ],
+          "typeDescription": "`<<number>> [; <<number>>]* ;?`",
+          "type": "number | string"
+        },
+        "max": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MaxAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "min": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MinAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "origin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#OriginAttribute"
+          ],
+          "typeDescription": "`default`",
+          "type": "\"default\"",
+          "keywords": [
+            "default"
+          ]
+        },
+        "path": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AnimateMotionElementPathAttribute"
+          ],
+          "typeDescription": "`<svg-path> <[EBNF]>`",
+          "type": "number | string"
+        },
+        "repeatCount": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatCountAttribute"
+          ],
+          "typeDescription": "`<<number>> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "repeatDur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatDurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "restart": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RestartAttribute"
+          ],
+          "typeDescription": "`always | whenNotActive | never`",
+          "type": "\"always\" | \"whenNotActive\" | \"never\"",
+          "keywords": [
+            "always",
+            "whenNotActive",
+            "never"
+          ]
+        },
+        "rotate": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RotateAttribute"
+          ],
+          "typeDescription": "`<<number>> | auto | auto-reverse`",
+          "type": "\"auto\" | \"auto-reverse\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "auto-reverse"
+          ],
+          "open": true
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "to": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ToAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "values": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ValuesAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        }
+      }
+    },
+    "animateTransform": {
+      "specLink": "https://svgwg.org/specs/animations/#AnimateTransformElement",
+      "specificAttributes": {
+        "accumulate": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AccumulateAttribute"
+          ],
+          "typeDescription": "`none | sum`",
+          "type": "\"none\" | \"sum\"",
+          "keywords": [
+            "none",
+            "sum"
+          ]
+        },
+        "additive": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AdditiveAttribute"
+          ],
+          "typeDescription": "`replace | sum`",
+          "type": "\"replace\" | \"sum\"",
+          "keywords": [
+            "replace",
+            "sum"
+          ]
+        },
+        "attributeName": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AttributeNameAttribute"
+          ],
+          "typeDescription": "`<Name> <[EBNF]>`",
+          "type": "number | string"
+        },
+        "begin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#BeginAttribute"
+          ],
+          "typeDescription": "`<begin-value-list>`",
+          "type": "number | string"
+        },
+        "by": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ByAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "calcMode": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#CalcModeAttribute"
+          ],
+          "typeDescription": "`discrete | linear | paced | spline`",
+          "type": "\"discrete\" | \"linear\" | \"paced\" | \"spline\"",
+          "keywords": [
+            "discrete",
+            "linear",
+            "paced",
+            "spline"
+          ]
+        },
+        "dur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#DurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media | indefinite`",
+          "type": "\"media\" | \"indefinite\" | number | (string & {})",
+          "keywords": [
+            "media",
+            "indefinite"
+          ],
+          "open": true
+        },
+        "end": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#EndAttribute"
+          ],
+          "typeDescription": "`<end-value-list>`",
+          "type": "number | string"
+        },
+        "fill": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FillAttribute"
+          ],
+          "typeDescription": "`freeze | remove`",
+          "type": "\"freeze\" | \"remove\"",
+          "keywords": [
+            "freeze",
+            "remove"
+          ]
+        },
+        "from": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FromAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#HrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "keySplines": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeySplinesAttribute"
+          ],
+          "typeDescription": "`<<control-point>> [; <<control-point>>]* ;?`",
+          "type": "number | string"
+        },
+        "keyTimes": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#KeyTimesAttribute"
+          ],
+          "typeDescription": "`<<number>> [; <<number>>]* ;?`",
+          "type": "number | string"
+        },
+        "max": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MaxAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "min": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MinAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "repeatCount": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatCountAttribute"
+          ],
+          "typeDescription": "`<<number>> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "repeatDur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatDurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "restart": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RestartAttribute"
+          ],
+          "typeDescription": "`always | whenNotActive | never`",
+          "type": "\"always\" | \"whenNotActive\" | \"never\"",
+          "keywords": [
+            "always",
+            "whenNotActive",
+            "never"
+          ]
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "to": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ToAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AnimateTransformElementTypeAttribute"
+          ],
+          "typeDescription": "`translate | scale | rotate | skewX | skewY`",
+          "type": "\"translate\" | \"scale\" | \"rotate\" | \"skewX\" | \"skewY\"",
+          "keywords": [
+            "translate",
+            "scale",
+            "rotate",
+            "skewX",
+            "skewY"
+          ]
+        },
+        "values": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#ValuesAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        }
+      }
+    },
+    "circle": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#CircleElement",
+      "specificAttributes": {
+        "cx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#CxProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "cy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#CyProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "r": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#RProperty"
+          ],
+          "typeDescription": "`<length-percentage [0,∞]>`",
+          "type": "number | string"
+        },
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "clipPath": {
+      "specLink": "https://drafts.csswg.org/css-masking-1/#ClipPathElement",
+      "specificAttributes": {
+        "clipPathUnits": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-clippath-clippathunits"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "defs": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#DefsElement",
+      "specificAttributes": {}
+    },
+    "desc": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#DescElement",
+      "specificAttributes": {}
+    },
+    "ellipse": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#EllipseElement",
+      "specificAttributes": {
+        "cx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#CxProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "cy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#CyProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "rx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#RxProperty"
+          ],
+          "typeDescription": "`<length-percentage [0,∞]> | auto`",
+          "type": "\"auto\" | number | (string & {})",
+          "keywords": [
+            "auto"
+          ],
+          "open": true
+        },
+        "ry": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#RyProperty"
+          ],
+          "typeDescription": "`<length-percentage [0,∞]> | auto`",
+          "type": "\"auto\" | number | (string & {})",
+          "keywords": [
+            "auto"
+          ],
+          "open": true
+        },
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feBlend": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feBlendElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "in2": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feblend-in2"
+          ],
+          "typeDescription": "`(see in attribute)`",
+          "type": "number | string"
+        },
+        "mode": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feblend-mode"
+          ],
+          "typeDescription": "`<blend-mode>`",
+          "type": "\"normal\" | \"darken\" | \"multiply\" | \"color-burn\" | \"lighten\" | \"screen\" | \"color-dodge\" | \"overlay\" | \"soft-light\" | \"hard-light\" | \"difference\" | \"exclusion\" | \"hue\" | \"saturation\" | \"color\" | \"luminosity\"",
+          "keywords": [
+            "normal",
+            "darken",
+            "multiply",
+            "color-burn",
+            "lighten",
+            "screen",
+            "color-dodge",
+            "overlay",
+            "soft-light",
+            "hard-light",
+            "difference",
+            "exclusion",
+            "hue",
+            "saturation",
+            "color",
+            "luminosity"
+          ]
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feColorMatrix": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feColorMatrixElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecolormatrix-type"
+          ],
+          "typeDescription": "`matrix | saturate | hueRotate | luminanceToAlpha`",
+          "type": "\"matrix\" | \"saturate\" | \"hueRotate\" | \"luminanceToAlpha\"",
+          "keywords": [
+            "matrix",
+            "saturate",
+            "hueRotate",
+            "luminanceToAlpha"
+          ]
+        },
+        "values": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecolormatrix-values"
+          ],
+          "typeDescription": "`list of <number>s`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feComponentTransfer": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feComponentTransferElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feComposite": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feCompositeElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "in2": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-in2"
+          ],
+          "typeDescription": "`(see in attribute)`",
+          "type": "number | string"
+        },
+        "k1": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-k1"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "k2": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-k2"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "k3": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-k3"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "k4": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-k4"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "operator": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomposite-operator"
+          ],
+          "typeDescription": "`over | in | out | atop | xor | lighter | arithmetic`",
+          "type": "\"over\" | \"in\" | \"out\" | \"atop\" | \"xor\" | \"lighter\" | \"arithmetic\"",
+          "keywords": [
+            "over",
+            "in",
+            "out",
+            "atop",
+            "xor",
+            "lighter",
+            "arithmetic"
+          ]
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feConvolveMatrix": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feConvolveMatrixElement",
+      "specificAttributes": {
+        "bias": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-bias"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "divisor": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-divisor"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "edgeMode": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-edgemode"
+          ],
+          "typeDescription": "`duplicate | wrap | mirror | none`",
+          "type": "\"duplicate\" | \"wrap\" | \"mirror\" | \"none\"",
+          "keywords": [
+            "duplicate",
+            "wrap",
+            "mirror",
+            "none"
+          ]
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "kernelMatrix": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-kernelmatrix"
+          ],
+          "typeDescription": "`<list of numbers>`",
+          "type": "number | string"
+        },
+        "kernelUnitLength": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-kernelunitlength"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "order": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-order"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "preserveAlpha": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-preservealpha"
+          ],
+          "typeDescription": "`false | true`",
+          "type": "\"false\" | \"true\"",
+          "keywords": [
+            "false",
+            "true"
+          ]
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "targetX": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-targetx"
+          ],
+          "typeDescription": "`<integer>`",
+          "type": "number | string"
+        },
+        "targetY": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feconvolvematrix-targety"
+          ],
+          "typeDescription": "`<integer>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feDiffuseLighting": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feDiffuseLightingElement",
+      "specificAttributes": {
+        "diffuseConstant": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fediffuselighting-diffuseconstant"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "kernelUnitLength": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fediffuselighting-kernelunitlength"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "surfaceScale": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fediffuselighting-surfacescale"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feDisplacementMap": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feDisplacementMapElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "in2": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedisplacementmap-in2"
+          ],
+          "typeDescription": "`(see in attribute)`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "scale": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedisplacementmap-scale"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "xChannelSelector": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedisplacementmap-xchannelselector"
+          ],
+          "typeDescription": "`R | G | B | A`",
+          "type": "\"R\" | \"G\" | \"B\" | \"A\"",
+          "keywords": [
+            "R",
+            "G",
+            "B",
+            "A"
+          ]
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "yChannelSelector": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedisplacementmap-ychannelselector"
+          ],
+          "typeDescription": "`R | G | B | A`",
+          "type": "\"R\" | \"G\" | \"B\" | \"A\"",
+          "keywords": [
+            "R",
+            "G",
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    "feDistantLight": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feDistantLightElement",
+      "specificAttributes": {
+        "azimuth": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedistantlight-azimuth"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "elevation": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedistantlight-elevation"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feDropShadow": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feDropShadowElement",
+      "specificAttributes": {
+        "dx": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedropshadow-dx"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "dy": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedropshadow-dy"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "stdDeviation": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fedropshadow-stddeviation"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feFlood": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feFloodElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feFuncA": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feFuncAElement",
+      "specificAttributes": {
+        "amplitude": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-amplitude"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "exponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-exponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "intercept": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-intercept"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "offset": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-offset"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "slope": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-slope"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "tableValues": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-tablevalues"
+          ],
+          "typeDescription": "`(list of <number>s)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-type"
+          ],
+          "typeDescription": "`identity | table | discrete | linear | gamma`",
+          "type": "\"identity\" | \"table\" | \"discrete\" | \"linear\" | \"gamma\"",
+          "keywords": [
+            "identity",
+            "table",
+            "discrete",
+            "linear",
+            "gamma"
+          ]
+        }
+      }
+    },
+    "feFuncB": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feFuncBElement",
+      "specificAttributes": {
+        "amplitude": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-amplitude"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "exponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-exponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "intercept": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-intercept"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "offset": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-offset"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "slope": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-slope"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "tableValues": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-tablevalues"
+          ],
+          "typeDescription": "`(list of <number>s)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-type"
+          ],
+          "typeDescription": "`identity | table | discrete | linear | gamma`",
+          "type": "\"identity\" | \"table\" | \"discrete\" | \"linear\" | \"gamma\"",
+          "keywords": [
+            "identity",
+            "table",
+            "discrete",
+            "linear",
+            "gamma"
+          ]
+        }
+      }
+    },
+    "feFuncG": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feFuncGElement",
+      "specificAttributes": {
+        "amplitude": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-amplitude"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "exponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-exponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "intercept": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-intercept"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "offset": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-offset"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "slope": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-slope"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "tableValues": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-tablevalues"
+          ],
+          "typeDescription": "`(list of <number>s)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-type"
+          ],
+          "typeDescription": "`identity | table | discrete | linear | gamma`",
+          "type": "\"identity\" | \"table\" | \"discrete\" | \"linear\" | \"gamma\"",
+          "keywords": [
+            "identity",
+            "table",
+            "discrete",
+            "linear",
+            "gamma"
+          ]
+        }
+      }
+    },
+    "feFuncR": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feFuncRElement",
+      "specificAttributes": {
+        "amplitude": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-amplitude"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "exponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-exponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "intercept": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-intercept"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "offset": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-offset"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "slope": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-slope"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "tableValues": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-tablevalues"
+          ],
+          "typeDescription": "`(list of <number>s)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fecomponenttransfer-type"
+          ],
+          "typeDescription": "`identity | table | discrete | linear | gamma`",
+          "type": "\"identity\" | \"table\" | \"discrete\" | \"linear\" | \"gamma\"",
+          "keywords": [
+            "identity",
+            "table",
+            "discrete",
+            "linear",
+            "gamma"
+          ]
+        }
+      }
+    },
+    "feGaussianBlur": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feGaussianBlurElement",
+      "specificAttributes": {
+        "edgeMode": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fegaussianblur-edgemode"
+          ],
+          "typeDescription": "`duplicate | wrap | mirror | none`",
+          "type": "\"duplicate\" | \"wrap\" | \"mirror\" | \"none\"",
+          "keywords": [
+            "duplicate",
+            "wrap",
+            "mirror",
+            "none"
+          ]
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "stdDeviation": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fegaussianblur-stddeviation"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feImage": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feImageElement",
+      "specificAttributes": {
+        "crossorigin": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feimage-crossorigin"
+          ],
+          "typeDescription": "`anonymous | use-credentials`",
+          "type": "\"anonymous\" | \"use-credentials\"",
+          "keywords": [
+            "anonymous",
+            "use-credentials"
+          ]
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feimage-href"
+          ],
+          "typeDescription": "`<url>`",
+          "type": "number | string"
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feimage-xlinkhref"
+          ],
+          "typeDescription": "`<url>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feMerge": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feMergeElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feMergeNode": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feMergeElement",
+      "specificAttributes": {
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        }
+      }
+    },
+    "feMorphology": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feMorphologyElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "operator": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-femorphology-operator"
+          ],
+          "typeDescription": "`erode | dilate`",
+          "type": "\"erode\" | \"dilate\"",
+          "keywords": [
+            "erode",
+            "dilate"
+          ]
+        },
+        "radius": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-femorphology-radius"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feOffset": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feOffsetElement",
+      "specificAttributes": {
+        "dx": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feoffset-dx"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "dy": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feoffset-dy"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "fePointLight": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#fePointLightElement",
+      "specificAttributes": {
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fepointlight-x"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fepointlight-y"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "z": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fepointlight-z"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feSpecularLighting": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feSpecularLightingElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "kernelUnitLength": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespecularlighting-kernelunitlength"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "specularConstant": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespecularlighting-specularconstant"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "specularExponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespecularlighting-specularexponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "surfaceScale": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespecularlighting-surfacescale"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feSpotLight": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feSpotLightElement",
+      "specificAttributes": {
+        "limitingConeAngle": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-limitingconeangle"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "pointsAtX": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-pointsatx"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "pointsAtY": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-pointsaty"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "pointsAtZ": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-pointsatz"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "specularExponent": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-specularexponent"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-x"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-y"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "z": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-fespotlight-z"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feTile": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feTileElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "in": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-in"
+          ],
+          "typeDescription": "`SourceGraphic | SourceAlpha | BackgroundImage | BackgroundAlpha | FillPaint | StrokePaint | <filter-primitive-reference>`",
+          "type": "\"SourceGraphic\" | \"SourceAlpha\" | \"BackgroundImage\" | \"BackgroundAlpha\" | \"FillPaint\" | \"StrokePaint\" | number | (string & {})",
+          "keywords": [
+            "SourceGraphic",
+            "SourceAlpha",
+            "BackgroundImage",
+            "BackgroundAlpha",
+            "FillPaint",
+            "StrokePaint"
+          ],
+          "open": true
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "feTurbulence": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#feTurbulenceElement",
+      "specificAttributes": {
+        "baseFrequency": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feturbulence-basefrequency"
+          ],
+          "typeDescription": "`<number-optional-number>`",
+          "type": "number | string"
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "numOctaves": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feturbulence-numoctaves"
+          ],
+          "typeDescription": "`<integer>`",
+          "type": "number | string"
+        },
+        "result": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-result"
+          ],
+          "typeDescription": "`<filter-primitive-reference>`",
+          "type": "number | string"
+        },
+        "seed": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feturbulence-seed"
+          ],
+          "typeDescription": "`<number>`",
+          "type": "number | string"
+        },
+        "stitchTiles": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feturbulence-stitchtiles"
+          ],
+          "typeDescription": "`stitch | noStitch`",
+          "type": "\"stitch\" | \"noStitch\"",
+          "keywords": [
+            "stitch",
+            "noStitch"
+          ]
+        },
+        "type": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-feturbulence-type"
+          ],
+          "typeDescription": "`fractalNoise | turbulence`",
+          "type": "\"fractalNoise\" | \"turbulence\"",
+          "keywords": [
+            "fractalNoise",
+            "turbulence"
+          ]
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitive-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "filter": {
+      "specLink": "https://drafts.csswg.org/filter-effects/#FilterElement",
+      "specificAttributes": {
+        "filterUnits": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-filterunits"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "primitiveUnits": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-primitiveunits"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/filter-effects/#element-attrdef-filter-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "foreignObject": {
+      "specLink": "https://svgwg.org/svg2-draft/embedded.html#ForeignObjectElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "g": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#GElement",
+      "specificAttributes": {
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "image": {
+      "specLink": "https://svgwg.org/svg2-draft/embedded.html#ImageElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "crossorigin": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/embedded.html#ImageElementCrossoriginAttribute"
+          ],
+          "typeDescription": "`[ anonymous | use-credentials ]?`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/embedded.html#ImageElementHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "line": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#LineElement",
+      "specificAttributes": {
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "x1": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#LineElementX1Attribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "x2": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#LineElementX2Attribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "y1": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#LineElementY1Attribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "y2": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#LineElementY2Attribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "linearGradient": {
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElement",
+      "specificAttributes": {
+        "gradientTransform": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementGradientTransformAttribute"
+          ],
+          "typeDescription": "`<transform-list>`",
+          "type": "number | string"
+        },
+        "gradientUnits": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementGradientUnitsAttribute"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementHrefAttribute"
+          ],
+          "typeDescription": "`URL [URL]`",
+          "type": "number | string"
+        },
+        "spreadMethod": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementSpreadMethodAttribute"
+          ],
+          "typeDescription": "`pad | reflect | repeat`",
+          "type": "\"pad\" | \"reflect\" | \"repeat\"",
+          "keywords": [
+            "pad",
+            "reflect",
+            "repeat"
+          ]
+        },
+        "x1": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementX1Attribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "x2": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementX2Attribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "y1": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementY1Attribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "y2": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#LinearGradientElementY2Attribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "marker": {
+      "specLink": "https://svgwg.org/svg2-draft/painting.html#MarkerElement",
+      "specificAttributes": {
+        "markerHeight": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#MarkerHeightAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "markerUnits": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#MarkerUnitsAttribute"
+          ],
+          "typeDescription": "`strokeWidth | userSpaceOnUse`",
+          "type": "\"strokeWidth\" | \"userSpaceOnUse\"",
+          "keywords": [
+            "strokeWidth",
+            "userSpaceOnUse"
+          ]
+        },
+        "markerWidth": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#MarkerWidthAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "orient": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#OrientAttribute"
+          ],
+          "typeDescription": "`auto | auto-start-reverse | <<angle>> | <<number>>`",
+          "type": "\"auto\" | \"auto-start-reverse\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "auto-start-reverse"
+          ],
+          "open": true
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "refX": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#MarkerElementRefXAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>> | left | center | right`",
+          "type": "\"left\" | \"center\" | \"right\" | number | (string & {})",
+          "keywords": [
+            "left",
+            "center",
+            "right"
+          ],
+          "open": true
+        },
+        "refY": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/painting.html#MarkerElementRefYAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>> | top | center | bottom`",
+          "type": "\"top\" | \"center\" | \"bottom\" | number | (string & {})",
+          "keywords": [
+            "top",
+            "center",
+            "bottom"
+          ],
+          "open": true
+        },
+        "viewBox": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#ViewBoxAttribute"
+          ],
+          "type": "number | string"
+        }
+      }
+    },
+    "mask": {
+      "specLink": "https://drafts.csswg.org/css-masking-1/#MaskElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-height"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "maskContentUnits": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-maskcontentunits"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "maskUnits": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-maskunits"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-width"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-x"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://drafts.csswg.org/css-masking-1/#element-attrdef-mask-y"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "metadata": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#MetadataElement",
+      "specificAttributes": {}
+    },
+    "mpath": {
+      "specLink": "https://svgwg.org/specs/animations/#MPathElement",
+      "specificAttributes": {
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MPathElementHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "path": {
+      "specLink": "https://svgwg.org/svg2-draft/paths.html#PathElement",
+      "specificAttributes": {
+        "d": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#DProperty"
+          ],
+          "typeDescription": "`none | <string>`",
+          "type": "\"none\" | number | (string & {})",
+          "keywords": [
+            "none"
+          ],
+          "open": true
+        },
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "pattern": {
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#PatternElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementHeightAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementHrefAttribute"
+          ],
+          "typeDescription": "`URL [URL]`",
+          "type": "number | string"
+        },
+        "patternContentUnits": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementPatternContentUnitsAttribute"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "patternTransform": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementPatternTransformAttribute"
+          ],
+          "typeDescription": "`<transform-list>`",
+          "type": "number | string"
+        },
+        "patternUnits": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementPatternUnitsAttribute"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "viewBox": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#ViewBoxAttribute"
+          ],
+          "type": "number | string"
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementWidthAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementXAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#PatternElementYAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "polygon": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#PolygonElement",
+      "specificAttributes": {
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "points": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#PolygonElementPointsAttribute"
+          ],
+          "typeDescription": "`<<points>>`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "polyline": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#PolylineElement",
+      "specificAttributes": {
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "points": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/shapes.html#PolylineElementPointsAttribute"
+          ],
+          "typeDescription": "`<<points>>`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "radialGradient": {
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElement",
+      "specificAttributes": {
+        "cx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementCXAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "cy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementCYAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "fr": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementFRAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "fx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementFXAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "fy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementFYAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "gradientTransform": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementGradientTransformAttribute"
+          ],
+          "typeDescription": "`<transform-list>`",
+          "type": "number | string"
+        },
+        "gradientUnits": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementGradientUnitsAttribute"
+          ],
+          "typeDescription": "`userSpaceOnUse | objectBoundingBox`",
+          "type": "\"userSpaceOnUse\" | \"objectBoundingBox\"",
+          "keywords": [
+            "userSpaceOnUse",
+            "objectBoundingBox"
+          ]
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementHrefAttribute"
+          ],
+          "typeDescription": "`[URL]`",
+          "type": "number | string"
+        },
+        "r": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementRAttribute"
+          ],
+          "typeDescription": "`<length>`",
+          "type": "number | string"
+        },
+        "spreadMethod": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#RadialGradientElementSpreadMethodAttribute"
+          ],
+          "typeDescription": "`pad | reflect | repeat`",
+          "type": "\"pad\" | \"reflect\" | \"repeat\"",
+          "keywords": [
+            "pad",
+            "reflect",
+            "repeat"
+          ]
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "rect": {
+      "specLink": "https://svgwg.org/svg2-draft/shapes.html#RectElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "rx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#RxProperty"
+          ],
+          "typeDescription": "`<length-percentage [0,∞]> | auto`",
+          "type": "\"auto\" | number | (string & {})",
+          "keywords": [
+            "auto"
+          ],
+          "open": true
+        },
+        "ry": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#RyProperty"
+          ],
+          "typeDescription": "`<length-percentage [0,∞]> | auto`",
+          "type": "\"auto\" | number | (string & {})",
+          "keywords": [
+            "auto"
+          ],
+          "open": true
+        },
+        "pathLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/paths.html#PathLengthAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "script": {
+      "specLink": "https://svgwg.org/svg2-draft/interact.html#ScriptElement",
+      "specificAttributes": {
+        "crossorigin": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/interact.html#ScriptElementCrossoriginAttribute"
+          ],
+          "typeDescription": "`[ anonymous | use-credentials ]?`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/interact.html#ScriptElementHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/interact.html#ScriptElementTypeAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "set": {
+      "specLink": "https://svgwg.org/specs/animations/#SetElement",
+      "specificAttributes": {
+        "attributeName": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#AttributeNameAttribute"
+          ],
+          "typeDescription": "`<Name> <[EBNF]>`",
+          "type": "number | string"
+        },
+        "begin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#BeginAttribute"
+          ],
+          "typeDescription": "`<begin-value-list>`",
+          "type": "number | string"
+        },
+        "dur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#DurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media | indefinite`",
+          "type": "\"media\" | \"indefinite\" | number | (string & {})",
+          "keywords": [
+            "media",
+            "indefinite"
+          ],
+          "open": true
+        },
+        "end": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#EndAttribute"
+          ],
+          "typeDescription": "`<end-value-list>`",
+          "type": "number | string"
+        },
+        "fill": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#FillAttribute"
+          ],
+          "typeDescription": "`freeze | remove`",
+          "type": "\"freeze\" | \"remove\"",
+          "keywords": [
+            "freeze",
+            "remove"
+          ]
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#HrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "max": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MaxAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "min": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#MinAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | media`",
+          "type": "\"media\" | number | (string & {})",
+          "keywords": [
+            "media"
+          ],
+          "open": true
+        },
+        "repeatCount": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatCountAttribute"
+          ],
+          "typeDescription": "`<<number>> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "repeatDur": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RepeatDurAttribute"
+          ],
+          "typeDescription": "`<Clock-value> | indefinite`",
+          "type": "\"indefinite\" | number | (string & {})",
+          "keywords": [
+            "indefinite"
+          ],
+          "open": true
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "restart": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#RestartAttribute"
+          ],
+          "typeDescription": "`always | whenNotActive | never`",
+          "type": "\"always\" | \"whenNotActive\" | \"never\"",
+          "keywords": [
+            "always",
+            "whenNotActive",
+            "never"
+          ]
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "to": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#SetElementToAttribute"
+          ],
+          "typeDescription": "`<value>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "stop": {
+      "specLink": "https://svgwg.org/svg2-draft/pservers.html#StopElement",
+      "specificAttributes": {
+        "offset": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/pservers.html#StopElementOffsetAttribute"
+          ],
+          "typeDescription": "`<number> | <percentage>`",
+          "type": "number | string"
+        }
+      }
+    },
+    "style": {
+      "specLink": "https://svgwg.org/svg2-draft/styling.html#StyleElement",
+      "specificAttributes": {
+        "media": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/styling.html#StyleElementMediaAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/styling.html#StyleElementTitleAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        },
+        "type": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/styling.html#StyleElementTypeAttribute"
+          ],
+          "typeDescription": "`(see below)`",
+          "type": "number | string"
+        }
+      }
+    },
+    "svg": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#SVGElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "playbackorder": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#SVGElementPlaybackorderAttribute"
+          ],
+          "typeDescription": "`forwardonly | all`",
+          "type": "\"forwardonly\" | \"all\"",
+          "keywords": [
+            "forwardonly",
+            "all"
+          ]
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "timelinebegin": {
+          "specLinks": [
+            "https://svgwg.org/specs/animations/#SVGElementTimelinebeginAttribute"
+          ],
+          "typeDescription": "`loadend | loadbegin`",
+          "type": "\"loadend\" | \"loadbegin\"",
+          "keywords": [
+            "loadend",
+            "loadbegin"
+          ]
+        },
+        "viewBox": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#ViewBoxAttribute"
+          ],
+          "type": "number | string"
+        }
+      }
+    },
+    "switch": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#SwitchElement",
+      "specificAttributes": {
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        }
+      }
+    },
+    "symbol": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#SymbolElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "refX": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SymbolElementRefXAttribute"
+          ],
+          "typeDescription": "`<<length>> | left | center | right`",
+          "type": "\"left\" | \"center\" | \"right\" | number | (string & {})",
+          "keywords": [
+            "left",
+            "center",
+            "right"
+          ],
+          "open": true
+        },
+        "refY": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SymbolElementRefYAttribute"
+          ],
+          "typeDescription": "`<<length>> | top | center | bottom`",
+          "type": "\"top\" | \"center\" | \"bottom\" | number | (string & {})",
+          "keywords": [
+            "top",
+            "center",
+            "bottom"
+          ],
+          "open": true
+        },
+        "viewBox": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#ViewBoxAttribute"
+          ],
+          "type": "number | string"
+        }
+      }
+    },
+    "text": {
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextElement",
+      "specificAttributes": {
+        "dx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementDXAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "dy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementDYAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "lengthAdjust": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementLengthAdjustAttribute"
+          ],
+          "typeDescription": "`spacing | spacingAndGlyphs`",
+          "type": "\"spacing\" | \"spacingAndGlyphs\"",
+          "keywords": [
+            "spacing",
+            "spacingAndGlyphs"
+          ]
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "rotate": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementRotateAttribute"
+          ],
+          "typeDescription": "`[ <<number>>+ ]#`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "textLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementTextLengthAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementXAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementYAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        }
+      }
+    },
+    "textPath": {
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextPathElement",
+      "specificAttributes": {
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementHrefAttribute"
+          ],
+          "typeDescription": "`URL [URL]`",
+          "type": "number | string"
+        },
+        "lengthAdjust": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementLengthAdjustAttribute"
+          ],
+          "typeDescription": "`spacing | spacingAndGlyphs`",
+          "type": "\"spacing\" | \"spacingAndGlyphs\"",
+          "keywords": [
+            "spacing",
+            "spacingAndGlyphs"
+          ]
+        },
+        "method": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementMethodAttribute"
+          ],
+          "typeDescription": "`align | stretch`",
+          "type": "\"align\" | \"stretch\"",
+          "keywords": [
+            "align",
+            "stretch"
+          ]
+        },
+        "path": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementPathAttribute"
+          ],
+          "typeDescription": "`path data`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "side": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementSideAttribute"
+          ],
+          "typeDescription": "`left | right`",
+          "type": "\"left\" | \"right\"",
+          "keywords": [
+            "left",
+            "right"
+          ]
+        },
+        "spacing": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementSpacingAttribute"
+          ],
+          "typeDescription": "`auto | exact`",
+          "type": "\"auto\" | \"exact\"",
+          "keywords": [
+            "auto",
+            "exact"
+          ]
+        },
+        "startOffset": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextPathElementStartOffsetAttribute"
+          ],
+          "typeDescription": "`<length-percentage> | <number>`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "textLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementTextLengthAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "title": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#TitleElement",
+      "specificAttributes": {}
+    },
+    "tspan": {
+      "specLink": "https://svgwg.org/svg2-draft/text.html#TextElement",
+      "specificAttributes": {
+        "dx": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementDXAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "dy": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementDYAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "lengthAdjust": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementLengthAdjustAttribute"
+          ],
+          "typeDescription": "`spacing | spacingAndGlyphs`",
+          "type": "\"spacing\" | \"spacingAndGlyphs\"",
+          "keywords": [
+            "spacing",
+            "spacingAndGlyphs"
+          ]
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "rotate": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementRotateAttribute"
+          ],
+          "typeDescription": "`[ <<number>>+ ]#`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "textLength": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementTextLengthAttribute"
+          ],
+          "typeDescription": "`<<length-percentage>> | <<number>>`",
+          "type": "number | string"
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementXAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/text.html#TextElementYAttribute"
+          ],
+          "typeDescription": "`[ [ <<length-percentage>> | <<number>> ]+ ]#`",
+          "type": "number | string"
+        }
+      }
+    },
+    "use": {
+      "specLink": "https://svgwg.org/svg2-draft/struct.html#UseElement",
+      "specificAttributes": {
+        "height": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "width": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#Sizing"
+          ],
+          "typeDescription": "`auto | <box-size> | <anchor-size()>`",
+          "type": "\"auto\" | \"stretch\" | \"contain\" | \"min-content\" | \"max-content\" | \"fit-content\" | number | (string & {})",
+          "keywords": [
+            "auto",
+            "stretch",
+            "contain",
+            "min-content",
+            "max-content",
+            "fit-content"
+          ],
+          "open": true
+        },
+        "x": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#XProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "y": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/geometry.html#YProperty"
+          ],
+          "typeDescription": "`<length-percentage>`",
+          "type": "number | string"
+        },
+        "href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#UseElementHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string"
+        },
+        "requiredExtensions": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#RequiredExtensionsAttribute"
+          ],
+          "typeDescription": "`<set of space-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "systemLanguage": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/struct.html#SystemLanguageAttribute"
+          ],
+          "typeDescription": "`<set of comma-separated tokens> [HTML]`",
+          "type": "number | string"
+        },
+        "xlink:href": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkHrefAttribute"
+          ],
+          "typeDescription": "`URL <[URL]>`",
+          "type": "number | string",
+          "deprecated": true
+        },
+        "xlink:title": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/linking.html#XLinkTitleAttribute"
+          ],
+          "typeDescription": "`<anything>`",
+          "type": "number | string",
+          "deprecated": true
+        }
+      }
+    },
+    "view": {
+      "specLink": "https://svgwg.org/svg2-draft/linking.html#ViewElement",
+      "specificAttributes": {
+        "preserveAspectRatio": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#PreserveAspectRatioAttribute"
+          ],
+          "type": "number | string"
+        },
+        "viewBox": {
+          "specLinks": [
+            "https://svgwg.org/svg2-draft/coords.html#ViewBoxAttribute"
+          ],
+          "type": "number | string"
+        }
+      }
+    }
+  }
+}

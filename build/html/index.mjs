@@ -1,21 +1,26 @@
 import { JSDOM } from "jsdom"
 import { writeFile } from "node:fs/promises"
 
-import { makeInterface, makeCommentedEntry, makeCommaSeparatedBlock } from "../utils/typescript.mjs"
+import { writeLanguage, writeJSON, makeAttributeEntries } from "../utils/language.mjs"
 import { nodeToMarkdown } from "../utils/markdown.mjs"
-import { getType } from "../utils/attributes.mjs"
+import { getHTMLType, getKeywordsType } from "../utils/attributes.mjs"
+import { makeComment, makeInterface, makeCommentedEntry } from "../utils/typescript.mjs"
 
-const htmlSpecIndices = await JSDOM.fromURL("https://html.spec.whatwg.org/multipage/indices.html")
-// TODO
-// https://svgwg.org/svg2-draft/
-// https://w3c.github.io/mathml-core/
+const [htmlSpecIndices, htmlSpecInput] = await Promise.all([
+  JSDOM.fromURL("https://html.spec.whatwg.org/multipage/indices.html"),
+  JSDOM.fromURL("https://html.spec.whatwg.org/multipage/input.html")
+])
 
 /** @type { HTMLTableElement } */
-const elementsTable               = htmlSpecIndices.window.document.querySelector("#elements-3 ~ table")
+const elementsTable   = htmlSpecIndices.window.document.querySelector("#elements-3 ~ table")
 /** @type { HTMLTableElement } */
-const attributesTable             = htmlSpecIndices.window.document.querySelector("table#attributes-1")
+const attributesTable = htmlSpecIndices.window.document.querySelector("table#attributes-1")
+// https://html.spec.whatwg.org/multipage/input.html#attr-input-type-keywords
 /** @type { HTMLTableElement } */
-const eventHandlerAttributesTable = htmlSpecIndices.window.document.querySelector("table#ix-event-handlers")
+const inputTypesTable = htmlSpecInput.window.document.querySelector("table#attr-input-type-keywords")
+// https://html.spec.whatwg.org/multipage/input.html#concept-input-apply
+/** @type { HTMLTableElement } */
+const inputTypeAttributesTable = htmlSpecInput.window.document.querySelector("table#input-type-attr-summary")
 
 
 /** @type { import("./index").ElementsTableData } */
@@ -79,10 +84,7 @@ const elementsTableData = Object.fromEntries(
     })
 )
 
-await writeFile(
-  new URL("../../built/data/html/elements-table.json", import.meta.url),
-  JSON.stringify(elementsTableData, null, 2)
-)
+await writeJSON(new URL("../../built/data/html/elements-table.json", import.meta.url), elementsTableData)
 
 
 /** @type { import("./index").AttributesTableData } */
@@ -163,8 +165,9 @@ const attributesTableData =
       attributesTableData[attribute] ??= []
       attributesTableData[attribute].push({
         description: nodeToMarkdown(description),
-        typeDescription: nodeToMarkdown(typeDescription),
-        type: getType(attribute, typeDescription),
+        // The footnote's asterisk says the rules are more complicated, which the spec link covers
+        typeDescription: nodeToMarkdown(typeDescription).replace(/\*$/, ""),
+        ...getHTMLType(attribute, typeDescription),
         elements
       })
 
@@ -198,13 +201,10 @@ Object.assign(attributesTableData, {
   ]
 })
 
-await writeFile(
-  new URL("../../built/data/html/attributes-table.json", import.meta.url),
-  JSON.stringify(attributesTableData, null, 2)
-)
+await writeJSON(new URL("../../built/data/html/attributes-table.json", import.meta.url), attributesTableData)
 
 
-/** @type { import("./index").MergedData } */
+/** @type { import("../utils/language").LanguageData } */
 const mergedData = {
   globalAttributes: {},
   tagToAttributes: {}
@@ -217,93 +217,147 @@ Object.entries(elementsTableData).forEach(([element, elementInfo]) => {
     specificAttributes: {}
   }
   Object.entries(elementInfo.specificAttributes).forEach(([attribute, attributeInfo]) => {
+    // Event handlers are typed by `ElementToEventMap`
+    if (attributeInfo.specLink.includes("#handler-")) return
+
     mergedData.tagToAttributes[element].specificAttributes[attribute] = {
       specLinks: [attributeInfo.specLink]
     }
   })
 })
 Object.entries(attributesTableData).forEach(([attribute, attributeInstances]) => {
-  attributeInstances.forEach(attributeInstance => {
-    if (attributeInstance.elements.global) {
+  attributeInstances.forEach(({ elements, ...valueInfo }) => {
+    if (elements.global) {
       mergedData.globalAttributes[attribute] = {
-        description: attributeInstance.description,
-        typeDescription: attributeInstance.typeDescription,
-        type: attributeInstance.type,
-        specLink: attributeInstance.elements.global.specLink
+        ...valueInfo,
+        specLink: elements.global.specLink
       }
     }
 
-    Object.entries(attributeInstance.elements.byName ?? {})
+    Object.entries(elements.byName ?? {})
       .forEach(([element, elementAttributeInstance]) => {
-        const attributeInfo = mergedData.tagToAttributes[element].specificAttributes[attribute] ??= {}
-        attributeInfo.specLinks ??= []
-        if (!attributeInfo.specLinks.includes(elementAttributeInstance.specLink))
-          attributeInfo.specLinks.push(elementAttributeInstance.specLink)
+        const previous = mergedData.tagToAttributes[element].specificAttributes[attribute]
+        const specLinks = previous?.specLinks ?? []
+        if (!specLinks.includes(elementAttributeInstance.specLink))
+          specLinks.push(elementAttributeInstance.specLink)
 
-        attributeInfo.description = attributeInstance.description
-        attributeInfo.typeDescription = attributeInstance.typeDescription
-        attributeInfo.type = attributeInstance.type
+        // An element can have several rows for an attribute, e.g. `<link title>`'s title and style sheet set name
+        if (previous?.type && previous.type !== valueInfo.type)
+          throw new Error(`attributes table rows of <${element} ${attribute}> have different types`)
+        const description = [previous?.description, valueInfo.description].filter(Boolean).join("; ")
+
+        mergedData.tagToAttributes[element].specificAttributes[attribute] = {
+          specLinks,
+          ...valueInfo,
+          description
+        }
       })
   })
 })
 
-await writeFile(
-  new URL("../../built/data/html/index.json", import.meta.url),
-  JSON.stringify(mergedData, null, 2)
+// The elements table can give an element an attribute that the attributes table has no row for (e.g. `<form rel>`),
+// which then takes the attribute's grammar from its other rows if they agree
+Object.entries(mergedData.tagToAttributes).forEach(([element, elementInfo]) => {
+  Object.entries(elementInfo.specificAttributes).forEach(([attribute, attributeInfo]) => {
+    if (attributeInfo.type) return
+
+    const [row, ...rows] = attributesTableData[attribute] ?? []
+    if (!row || rows.some(other => other.type !== row.type || other.typeDescription !== row.typeDescription)) {
+      console.warn(`typing <${element} ${attribute}> as a string, without a row in the attributes table`)
+      attributeInfo.type = "string"
+      return
+    }
+
+    console.warn(`typing <${element} ${attribute}> by the attributes table's other rows`)
+    const { elements, ...valueInfo } = row
+    Object.assign(attributeInfo, valueInfo)
+  })
+})
+
+// https://html.spec.whatwg.org/multipage/custom-elements.html#form-associated-custom-element
+mergedData.formAssociatedCustomElementAttributes = Object.fromEntries(
+  Object.entries(attributesTableData).flatMap(([attribute, attributeInstances]) =>
+    attributeInstances
+      .filter(({ elements }) => elements["form-associated custom elements"])
+      .map(({ elements, ...valueInfo }) => [attribute, {
+        ...valueInfo,
+        specLink: elements["form-associated custom elements"].specLink
+      }])
+  )
 )
 
 
-const HTMLGlobalAttributes = makeInterface("HTMLGlobalAttributes",
-  Object.entries(mergedData.globalAttributes).map(([attribute, attributeInfo]) => {
-    const comment = `
-${attributeInfo.description}
+// e.g. "Radio Button" → { keyword: "radio", specLink: ".../input.html#radio-button-state-(type=radio)" }
+const inputStates = new Map(
+  [...inputTypesTable.tBodies[0].rows].map(({ cells: [keyword, state] }) => [
+    state.textContent.trim(),
+    {
+      keyword: keyword.textContent.trim(),
+      specLink: state.querySelector("a").href
+    }
+  ])
+)
 
-**Type**: ${attributeInfo.typeDescription}
+const inputAttributes = mergedData.tagToAttributes.input.specificAttributes
+Object.assign(inputAttributes.type, getKeywordsType([...inputStates.values()].map(({ keyword }) => keyword)))
 
-**Spec**: ${attributeInfo.specLink}
-    `.trim()
+// Each column is a group of states, e.g. "Checkbox, Radio Button"
+const inputTypeColumns = [...inputTypeAttributesTable.tHead.rows[0].cells].slice(1)
+  .map(th => [...th.querySelectorAll("a")].map(a => {
+    const state = inputStates.get(a.textContent.trim())
+    if (!state) throw new Error(`unknown input state "${a.textContent.trim()}"`)
+    return state.keyword
+  }))
 
-    return makeCommentedEntry(comment, attribute, attributeInfo.type)
+const inputContentAttributeRows = [...inputTypeAttributesTable.tBodies]
+  .find(tbody => tbody.rows[0].textContent.trim() === "Content attributes")
+  .rows
+
+// Attributes missing from the table (e.g. `name` and `value`) apply to every type
+;[...inputContentAttributeRows].slice(1).forEach(({ cells: [name, ...states] }) => {
+  const attribute = name.textContent.trim()
+  if (!inputAttributes[attribute]) {
+    console.warn(`skipping input type attribute "${attribute}"`)
+    return
+  }
+
+  const inputTypes = states.flatMap((cell, i) =>
+    cell.classList.contains("yes") ? inputTypeColumns[i] : []
+  )
+  // Otherwise it would apply to every type
+  if (!inputTypes.length)
+    throw new Error(`input type attribute "${attribute}" applies to no type`)
+
+  inputAttributes[attribute].inputTypes = inputTypes
+})
+
+await writeLanguage("html", "HTML", mergedData)
+
+const FormAssociatedCustomElementAttributes = makeInterface("StandardFormAssociatedCustomElementAttributes",
+  makeAttributeEntries(mergedData.formAssociatedCustomElementAttributes)
+)
+
+await writeFile(
+  new URL("../../built/types/html/form-associated-custom-element.d.ts", import.meta.url),
+  makeComment(
+    "The attributes of [form-associated custom elements](https://html.spec.whatwg.org/multipage/custom-elements.html#form-associated-custom-element), beside the global ones"
+  ) + "\n" + FormAssociatedCustomElementAttributes + "\n"
+)
+
+const InputTypeToAttributeNames = makeInterface("StandardInputTypeToAttributeNames",
+  [...inputStates].map(([state, { keyword, specLink }]) => {
+    const attributes = Object.entries(inputAttributes)
+      .filter(([, attributeInfo]) => attributeInfo.inputTypes?.includes(keyword))
+      .map(([attribute]) => JSON.stringify(attribute))
+
+    return makeCommentedEntry(`${state} state\n\n**Spec**: ${specLink}`, keyword, attributes.join(" | ") || "never")
   })
 )
 
 await writeFile(
-  new URL("../../built/types/html/global-attributes.ts", import.meta.url),
-  HTMLGlobalAttributes
-)
-
-
-const HTMLTagToAttributes = makeInterface("HTMLTagToAttributes",
-  Object.entries(mergedData.tagToAttributes).map(([element, elementInfo]) => {
-    const comment = `
-${elementInfo.description}
-
-**Spec**: ${elementInfo.specLink}
-    `.trim()
-
-    const attributeEntries = Object.entries(elementInfo.specificAttributes)
-      .map(([attribute, attributeInfo]) => {
-        const comment = `
-${attributeInfo.description ?? ""}
-
-**Type**: ${attributeInfo.typeDescription}
-
-**Specs**:
-${
-attributeInfo.specLinks
-  .map(specLink => "- " + specLink)
-  .join("\n")
-}
-        `.trim()
-
-        return makeCommentedEntry(comment, attribute, attributeInfo.type ?? "string")
-      })
-
-    return makeCommentedEntry(comment, element, makeCommaSeparatedBlock(attributeEntries))
-  })
-)
-
-await writeFile(
-  new URL("../../built/types/html/tag-to-attributes.ts", import.meta.url),
-  HTMLTagToAttributes
+  new URL("../../built/types/html/input-types.d.ts", import.meta.url),
+  makeComment(
+    "The `<input>` content attributes that apply to each `type`, out of those that apply to only some types\n\n" +
+    "**Spec**: https://html.spec.whatwg.org/multipage/input.html#concept-input-apply"
+  ) + "\n" + InputTypeToAttributeNames + "\n"
 )

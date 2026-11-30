@@ -1,7 +1,7 @@
 export const indent = (text, indentation = "  ") => {
   return text
     .split("\n")
-    .map(line => indentation + line)
+    .map(line => line ? indentation + line : indentation.trimEnd())
     .join("\n")
 }
 
@@ -13,16 +13,14 @@ ${indent(text, " * ")}
 `.trim()
 
 export const makeCommaSeparatedBlock = entries =>
-`
-{
-${indent(entries.join(",\n"))}
-}
-`.trim()
+  entries.length
+    ? `{\n${indent(entries.join(",\n"))}\n}`
+    : "{}"
 
-export const makeCommentedEntry = (comment, name, value) =>
+export const makeCommentedEntry = (comment, name, value, { optional = false } = {}) =>
 `
 ${makeComment(comment)}
-${JSON.stringify(name)}: ${value}
+${JSON.stringify(name)}${optional ? "?" : ""}: ${value}
 `.trim()
 
 export const makeInterface = (name, entries) =>

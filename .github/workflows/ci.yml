@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Against the committed `built/`, as the specs change daily (see auto-update.yml)
+      - name: Run tests
+        run: npm test && npm run typecheck
+
+      # Both pack the package themselves, so they check what would be published
+      - name: Lint the package
+        run: |
+          npx --yes publint@0.3.25 --strict
+          npx --yes @arethetypeswrong/cli@0.18.5 --pack . --profile esm-only
+
+  # The newest TypeScript 7, beside the locked one the tests run on
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # The type tests import `html-info` by its own name, so they need no dependencies
+      - name: Run type tests
+        run: |
+          npx --yes --package typescript@7 -- tsc --project test
+          npx --yes --package typescript@7 -- tsc --project test/tsconfig.extending.json

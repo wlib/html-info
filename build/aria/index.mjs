@@ -1,115 +1,97 @@
 import { JSDOM } from "jsdom"
 import { writeFile } from "node:fs/promises"
 
-import { makeInterface, makeCommentedEntry, makeUnion, indent } from "../utils/typescript.mjs"
+import { makeInterface, makeCommentedEntry, makeUnion } from "../utils/typescript.mjs"
+import { writeJSON, makeAttributeEntries } from "../utils/language.mjs"
 import { nodeToMarkdown } from "../utils/markdown.mjs"
-import { getType } from "../utils/attributes.mjs"
+import { getAriaType } from "../utils/attributes.mjs"
 
-const ariaSpec = await JSDOM.fromURL("https://w3c.github.io/aria/")
-// TODO scrape from these specs for more accurate allowed values
-// https://w3c.github.io/html-aria/#docconformance
-// https://w3c.github.io/svg-aam/#mapping_role_table
+// ARIA, and the modules that add roles for digital publishing and graphics
+const [ariaSpec, ...roleModuleSpecs] = await Promise.all([
+  "https://w3c.github.io/aria/",
+  "https://w3c.github.io/dpub-aria/",
+  "https://w3c.github.io/graphics-aria/"
+].map(async url => (await JSDOM.fromURL(url)).window.document))
+
+const isDeprecated = description => /^\[Deprecated\b/.test(description)
 
 // https://w3c.github.io/aria/#abstract_roles
-/** @type { HTMLUListElement } */
-const abstractRolesList = ariaSpec.window.document.querySelector("#abstract_roles ul")
-
-// https://w3c.github.io/aria/#role_definitions
-/** @type { HTMLDListElement } */
-const rolesList = ariaSpec.window.document.querySelector("#index_role")
-
-// https://w3c.github.io/aria/#state_prop_def
-/** @type { HTMLDListElement } */
-const ariaAttributesList = ariaSpec.window.document.querySelector("#index_state_prop")
-
-
 const abstractRoles = new Set(
-  [...abstractRolesList.querySelectorAll("li code")]
+  [...ariaSpec.querySelectorAll("#abstract_roles ul li code")]
     .map(code => code.textContent.trim())
 )
 
+// https://w3c.github.io/aria/#index_role, e.g. "<code>command</code> (abstract role)"
 /** @type { import("./index").RolesData } */
 const rolesData = Object.fromEntries(
-  [...rolesList.querySelectorAll("dt")]
-    .map(dt => {
-      const name = dt.textContent.trim()
-      if (abstractRoles.has(name)) return
-
+  [ariaSpec, ...roleModuleSpecs].flatMap(spec =>
+    [...spec.querySelectorAll("#index_role dt")].flatMap(dt => {
       const link = dt.querySelector("a")
+      const name = dt.querySelector("code")?.textContent.trim() ?? link.textContent.trim()
+      if (abstractRoles.has(name)) return []
 
-      return [name, {
-        description: nodeToMarkdown(dt.nextElementSibling),
-        specLink: link.href
-      }]
+      const description = nodeToMarkdown(dt.nextElementSibling)
+      return [[name, {
+        description,
+        specLink: link.href,
+        ...(isDeprecated(description) && { deprecated: true })
+      }]]
     })
-    .filter(x => x)
+  )
 )
 
-await writeFile(
-  new URL("../../built/data/aria/roles.json", import.meta.url),
-  JSON.stringify(rolesData, null, 2)
-)
+await writeJSON(new URL("../../built/data/aria/roles.json", import.meta.url), rolesData)
 
-// Extract aria attributes data
-/** @type { import("./index").AriaAttributesData } */
+// https://w3c.github.io/aria/#state_prop_def
+/** @type { import("../utils/language").AttributesData } */
 const ariaAttributesData = Object.fromEntries(
-  [...ariaAttributesList.querySelectorAll("dt")]
+  [...ariaSpec.querySelectorAll("#index_state_prop dt")]
     .map(dt => {
       const name = dt.textContent.trim()
       const link = dt.querySelector("a")
 
-      const detailIdRef = link.getAttribute("href")
-      const detailSection = link.ownerDocument.querySelector(detailIdRef)
+      const detailSection = ariaSpec.querySelector(link.getAttribute("href"))
       const typeDescription = detailSection.querySelector("td:is(.property-value, .state-value)")
+      // e.g. "additions text (default)"
+      const values = [...detailSection.querySelectorAll(".value-name")]
+        .map(value => value.textContent.replace(/\(default\)|:/g, "").trim())
 
+      const description = nodeToMarkdown(dt.nextElementSibling)
       return [name, {
-        description: nodeToMarkdown(dt.nextElementSibling),
+        description,
         typeDescription: nodeToMarkdown(typeDescription),
-        type: getType(name, typeDescription),
-        specLink: link.href
+        ...getAriaType(typeDescription, values),
+        specLink: link.href,
+        ...(isDeprecated(description) && { deprecated: true })
       }]
     })
 )
 
-await writeFile(
-  new URL("../../built/data/aria/attributes.json", import.meta.url),
-  JSON.stringify(ariaAttributesData, null, 2)
-)
+await writeJSON(new URL("../../built/data/aria/attributes.json", import.meta.url), ariaAttributesData)
 
 
-const WithRole = `
-type WithRole =
-${makeUnion(
-  Object.entries(rolesData).map(([role, roleInfo]) => {
-  const comment = `
-${roleInfo.description}
-
-**Spec**: ${roleInfo.specLink}
-  `.trim()
-
-    return `{
-${indent(makeCommentedEntry(comment, "role", JSON.stringify(role)))}
-}`
-  })
-)}
+const AriaRole = `
+/**
+ * A non-abstract role from WAI-ARIA, DPUB-ARIA or Graphics-ARIA, described in \`built/data/aria/roles.json\`
+ *
+ * **Spec**: https://w3c.github.io/aria/#role_definitions
+ */
+export type AriaRole =
+${makeUnion(Object.keys(rolesData).map(role => JSON.stringify(role)))}
 `.trim()
 
-const GlobalAriaAttributes = makeInterface("GlobalAriaAttributes", [
-  `role: WithRole["role"]`,
-  ...Object.entries(ariaAttributesData).map(([attribute, attributeInfo]) => {
-    const comment = `
-${attributeInfo.description}
+// Open, as roles are matched ASCII case-insensitively, and fallback roles can follow
+const role = makeCommentedEntry(
+  "The element's role, then any fallback roles for user agents that don't support it\n\n" +
+  "**Spec**: https://w3c.github.io/aria/#host_general_role",
+  "role",
+  "AriaRole | (string & {})",
+  { optional: true }
+)
 
-**Type**: ${attributeInfo.typeDescription}
-
-**Spec**: ${attributeInfo.specLink}
-    `.trim()
-
-    return makeCommentedEntry(comment, attribute, attributeInfo.type)
-  })
-])
+const AriaAttributes = makeInterface("StandardAriaAttributes", [role, ...makeAttributeEntries(ariaAttributesData)])
 
 await writeFile(
-  new URL("../../built/types/aria/index.ts", import.meta.url),
-  WithRole + "\n\n" + GlobalAriaAttributes
+  new URL("../../built/types/aria/index.d.ts", import.meta.url),
+  AriaRole + "\n\n" + AriaAttributes + "\n"
 )

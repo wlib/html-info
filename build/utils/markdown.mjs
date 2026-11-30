@@ -74,5 +74,5 @@ export const nodeToMarkdown = node => {
   for (const chunk of nodesToMarkdownChunks([normalized]))
     result += chunk
 
-  return result.trim()
+  return result.replace(/[ \t]+\n/g, "\n").trim()
 }

@@ -1,13 +1,16 @@
 {
   "name": "html-info",
-  "description": "Practical data and typescript types for HTML",
+  "description": "Practical data and TypeScript types for HTML, SVG, MathML, and ARIA",
   "keywords": [
     "html",
+    "svg",
+    "mathml",
+    "aria",
     "attributes",
     "typescript",
     "types"
   ],
-  "version": "0.0.9",
+  "version": "0.1.0",
   "license": "MIT",
   "author": {
     "name": "Daniel Ethridge",
@@ -15,13 +18,46 @@
   },
   "homepage": "https://github.com/wlib/html-info#readme",
   "bugs": "https://github.com/wlib/html-info/issues",
-  "repository": "https://github.com/wlib/html-info.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wlib/html-info.git"
+  },
+  "type": "module",
+  "main": "./built/index.mjs",
   "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./built/index.mjs"
+    },
+    "./built/data/*": "./built/data/*"
+  },
+  "files": [
+    "built",
+    "index.d.ts",
+    "CHANGELOG.md"
+  ],
   "scripts": {
-    "build": "node ./build/index.mjs"
+    "build": "node ./build/index.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --project test && tsc --project test/tsconfig.extending.json"
+  },
+  "peerDependencies": {
+    "typescript": ">=7.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@types/jsdom": "^21.1.7",
-    "jsdom": "25.0.1"
+    "@changesets/cli": "^3.0.3",
+    "@fast-check/vitest": "^0.5.0",
+    "@types/jsdom": "^30.0.0",
+    "@webref/css": "^8.8.1",
+    "fast-check": "^4.10.2",
+    "jsdom": "31.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
   }
 }

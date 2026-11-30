@@ -6,15 +6,25 @@
     "specLink": "https://w3c.github.io/aria/#aria-activedescendant"
   },
   "aria-atomic": {
-    "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether [assistive technologies](https://w3c.github.io/aria/#dfn-assistive-technologies) will present all, or only parts of, the changed region based on the change notifications defined by the [`aria-relevant`](https://w3c.github.io/aria/#aria-relevant) attribute.",
+    "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether [assistive technologies](https://w3c.github.io/aria/#assistive-technology) will present all, or only parts of, the changed region based on the change notifications defined by the [`aria-relevant`](https://w3c.github.io/aria/#aria-relevant) attribute.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-atomic"
   },
   "aria-autocomplete": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether inputting text could trigger display of one or more predictions of the user's intended value for a [`combobox`](https://w3c.github.io/aria/#combobox), [`searchbox`](https://w3c.github.io/aria/#searchbox), or [`textbox`](https://w3c.github.io/aria/#textbox) and specifies how predictions would be presented if they were made.",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"inline\" | \"list\" | \"both\" | \"none\"",
+    "keywords": [
+      "inline",
+      "list",
+      "both",
+      "none"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-autocomplete"
   },
   "aria-braillelabel": {
@@ -32,41 +42,51 @@
   "aria-busy": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) an element is being modified and that assistive technologies could wait until the modifications are complete before exposing them to the user.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-busy"
   },
   "aria-checked": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the current \"checked\" [state](https://w3c.github.io/aria/#dfn-state) of checkboxes, radio buttons, and other [widgets](https://w3c.github.io/aria/#dfn-widget). See related [`aria-pressed`](https://w3c.github.io/aria/#aria-pressed) and [`aria-selected`](https://w3c.github.io/aria/#aria-selected).",
     "typeDescription": "[tristate](https://w3c.github.io/aria/#valuetype_tristate)",
-    "type": "string",
+    "type": "\"false\" | \"mixed\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "mixed",
+      "true",
+      "undefined"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-checked"
   },
   "aria-colcount": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the total number of columns in a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-colindex`](https://w3c.github.io/aria/#aria-colindex).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-colcount"
   },
   "aria-colindex": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) an [element's](https://dom.spec.whatwg.org/#concept-element) column index or position with respect to the total number of columns within a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-colindextext`](https://w3c.github.io/aria/#aria-colindextext), [`aria-colcount`](https://w3c.github.io/aria/#aria-colcount), and [`aria-colspan`](https://w3c.github.io/aria/#aria-colspan).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-colindex"
   },
   "aria-colindextext": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) a human readable text alternative of [`aria-colindex`](https://w3c.github.io/aria/#aria-colindex). See related [`aria-rowindextext`](https://w3c.github.io/aria/#aria-rowindextext).",
     "typeDescription": "[string](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "string",
     "specLink": "https://w3c.github.io/aria/#aria-colindextext"
   },
   "aria-colspan": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the number of columns spanned by a cell or gridcell within a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-colindex`](https://w3c.github.io/aria/#aria-colindex) and [`aria-rowspan`](https://w3c.github.io/aria/#aria-rowspan).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-colspan"
   },
   "aria-controls": {
-    "description": "[Identifies](https://w3c.github.io/aria/#dfn-identifies) the [element](https://dom.spec.whatwg.org/#concept-element) (or elements) whose contents or presence are controlled by the current element. See related [`aria-owns`](https://w3c.github.io/aria/#aria-owns).",
+    "description": "[Identifies](https://w3c.github.io/aria/#dfn-identifies) the [element](https://dom.spec.whatwg.org/#concept-element) (or elements) whose contents or presence are controlled by the focused element or composite widget. See related [`aria-details`](https://w3c.github.io/aria/#aria-details) and [`aria-owns`](https://w3c.github.io/aria/#aria-owns).",
     "typeDescription": "[ID reference list](https://w3c.github.io/aria/#valuetype_idref_list)",
     "type": "string",
     "specLink": "https://w3c.github.io/aria/#aria-controls"
@@ -74,7 +94,16 @@
   "aria-current": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the [element](https://dom.spec.whatwg.org/#concept-element) that represents the current item within a container or set of related elements.",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\"",
+    "keywords": [
+      "page",
+      "step",
+      "location",
+      "date",
+      "time",
+      "true",
+      "false"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-current"
   },
   "aria-describedby": {
@@ -98,14 +127,28 @@
   "aria-disabled": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) that the [element](https://dom.spec.whatwg.org/#concept-element) is [perceivable](https://w3c.github.io/aria/#dfn-perceivable) but disabled, so it is not editable or otherwise [operable](https://w3c.github.io/aria/#dfn-operable). See related [`aria-hidden`](https://w3c.github.io/aria/#aria-hidden) and [`aria-readonly`](https://w3c.github.io/aria/#aria-readonly).",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-disabled"
   },
   "aria-dropeffect": {
     "description": "[Deprecated in ARIA 1.1] Indicates what functions can be performed when a dragged object is released on the drop target.",
     "typeDescription": "[token list](https://w3c.github.io/aria/#valuetype_token_list)",
-    "type": "string",
-    "specLink": "https://w3c.github.io/aria/#aria-dropeffect"
+    "type": "\"copy\" | \"execute\" | \"link\" | \"move\" | \"none\" | \"popup\" | (string & {})",
+    "keywords": [
+      "copy",
+      "execute",
+      "link",
+      "move",
+      "none",
+      "popup"
+    ],
+    "open": true,
+    "specLink": "https://w3c.github.io/aria/#aria-dropeffect",
+    "deprecated": true
   },
   "aria-errormessage": {
     "description": "[Identifies](https://w3c.github.io/aria/#dfn-identifies) the [element](https://dom.spec.whatwg.org/#concept-element) (or elements) that provides an error message for an [object](https://w3c.github.io/aria/#dfn-object). See related [`aria-invalid`](https://w3c.github.io/aria/#aria-invalid) and [`aria-describedby`](https://w3c.github.io/aria/#aria-describedby).",
@@ -116,7 +159,12 @@
   "aria-expanded": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether a related element is expanded (shown) or collapsed (hidden).",
     "typeDescription": "[true/false/undefined](https://w3c.github.io/aria/#valuetype_true-false-undefined)",
-    "type": "string",
+    "type": "\"false\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "true",
+      "undefined"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-expanded"
   },
   "aria-flowto": {
@@ -128,25 +176,51 @@
   "aria-grabbed": {
     "description": "[Deprecated in ARIA 1.1] Indicates an element's \"grabbed\" [state](https://w3c.github.io/aria/#dfn-state) in a drag-and-drop operation.",
     "typeDescription": "[true/false/undefined](https://w3c.github.io/aria/#valuetype_true-false-undefined)",
-    "type": "string",
-    "specLink": "https://w3c.github.io/aria/#aria-grabbed"
+    "type": "\"false\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "true",
+      "undefined"
+    ],
+    "specLink": "https://w3c.github.io/aria/#aria-grabbed",
+    "deprecated": true
   },
   "aria-haspopup": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an [element](https://dom.spec.whatwg.org/#concept-element).",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"false\" | \"true\" | \"menu\" | \"listbox\" | \"tree\" | \"grid\" | \"dialog\"",
+    "keywords": [
+      "false",
+      "true",
+      "menu",
+      "listbox",
+      "tree",
+      "grid",
+      "dialog"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-haspopup"
   },
   "aria-hidden": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates), when set to `true`, that an [element](https://dom.spec.whatwg.org/#concept-element) and its entire subtree are hidden from assistive technology, regardless of whether it is visibly rendered.",
     "typeDescription": "[true/false/undefined](https://w3c.github.io/aria/#valuetype_true-false-undefined)",
-    "type": "string",
+    "type": "\"false\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "true",
+      "undefined"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-hidden"
   },
   "aria-invalid": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the entered value does not conform to the format expected by the application. See related [`aria-errormessage`](https://w3c.github.io/aria/#aria-errormessage).",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"grammar\" | \"false\" | \"spelling\" | \"true\"",
+    "keywords": [
+      "grammar",
+      "false",
+      "spelling",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-invalid"
   },
   "aria-keyshortcuts": {
@@ -170,37 +244,59 @@
   "aria-level": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the hierarchical level of an [element](https://dom.spec.whatwg.org/#concept-element) within a structure.",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-level"
   },
   "aria-live": {
-    "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) that an [element](https://dom.spec.whatwg.org/#concept-element) will be updated, and describes the types of updates the [user agents](https://infra.spec.whatwg.org/#user-agent), [assistive technologies](https://w3c.github.io/aria/#dfn-assistive-technologies), and user can expect from the [live region](https://w3c.github.io/aria/#dfn-live-region).",
+    "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) that an [element](https://dom.spec.whatwg.org/#concept-element) will be updated or modified, and defines the priority of updates the [user agents](https://infra.spec.whatwg.org/#user-agent), [assistive technologies](https://w3c.github.io/aria/#assistive-technology), and user can expect from the [live region](https://w3c.github.io/aria/#dfn-live-region).",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"assertive\" | \"off\" | \"polite\"",
+    "keywords": [
+      "assertive",
+      "off",
+      "polite"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-live"
   },
   "aria-modal": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether an [element](https://dom.spec.whatwg.org/#concept-element) is modal when displayed.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-modal"
   },
   "aria-multiline": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether a text box accepts multiple lines of input or only a single line.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-multiline"
   },
   "aria-multiselectable": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) that the user can select more than one item from the current selectable descendants.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-multiselectable"
   },
   "aria-orientation": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) whether the element's orientation is horizontal, vertical, or unknown/ambiguous.",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"horizontal\" | \"undefined\" | \"vertical\"",
+    "keywords": [
+      "horizontal",
+      "undefined",
+      "vertical"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-orientation"
   },
   "aria-owns": {
@@ -218,31 +314,53 @@
   "aria-posinset": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) an [element](https://dom.spec.whatwg.org/#concept-element)'s number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related [`aria-setsize`](https://w3c.github.io/aria/#aria-setsize).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-posinset"
   },
   "aria-pressed": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the current \"pressed\" [state](https://w3c.github.io/aria/#dfn-state) of toggle buttons. See related [`aria-checked`](https://w3c.github.io/aria/#aria-checked) and [`aria-selected`](https://w3c.github.io/aria/#aria-selected).",
     "typeDescription": "[tristate](https://w3c.github.io/aria/#valuetype_tristate)",
-    "type": "string",
+    "type": "\"false\" | \"mixed\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "mixed",
+      "true",
+      "undefined"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-pressed"
   },
   "aria-readonly": {
     "description": "Indicates that the [element](https://dom.spec.whatwg.org/#concept-element) is not editable, but is otherwise [operable](https://w3c.github.io/aria/#dfn-operable). See related [`aria-disabled`](https://w3c.github.io/aria/#aria-disabled).",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-readonly"
   },
   "aria-relevant": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) what notifications the user agent will trigger when the [accessibility tree](https://w3c.github.io/aria/#dfn-accessibility-tree) within a live region is modified. See related [`aria-atomic`](https://w3c.github.io/aria/#aria-atomic).",
     "typeDescription": "[token list](https://w3c.github.io/aria/#valuetype_token_list)",
-    "type": "string",
+    "type": "\"additions\" | \"additions text\" | \"all\" | \"removals\" | \"text\" | (string & {})",
+    "keywords": [
+      "additions",
+      "additions text",
+      "all",
+      "removals",
+      "text"
+    ],
+    "open": true,
     "specLink": "https://w3c.github.io/aria/#aria-relevant"
   },
   "aria-required": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) that user input is required on the [element](https://dom.spec.whatwg.org/#concept-element) before a form can be submitted.",
     "typeDescription": "[true/false](https://w3c.github.io/aria/#valuetype_true-false)",
-    "type": "string",
+    "type": "\"false\" | \"true\"",
+    "keywords": [
+      "false",
+      "true"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-required"
   },
   "aria-roledescription": {
@@ -254,61 +372,72 @@
   "aria-rowcount": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the total number of rows in a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-rowindex`](https://w3c.github.io/aria/#aria-rowindex).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-rowcount"
   },
   "aria-rowindex": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) an [element's](https://dom.spec.whatwg.org/#concept-element) row index or position with respect to the total number of rows within a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-rowindextext`](https://w3c.github.io/aria/#aria-rowindextext), [`aria-rowcount`](https://w3c.github.io/aria/#aria-rowcount), and [`aria-rowspan`](https://w3c.github.io/aria/#aria-rowspan).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-rowindex"
   },
   "aria-rowindextext": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) a human readable text alternative of [`aria-rowindex`](https://w3c.github.io/aria/#aria-rowindex). See related [`aria-colindextext`](https://w3c.github.io/aria/#aria-colindextext).",
     "typeDescription": "[string](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "string",
     "specLink": "https://w3c.github.io/aria/#aria-rowindextext"
   },
   "aria-rowspan": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the number of rows spanned by a cell or gridcell within a [`table`](https://w3c.github.io/aria/#table), [`grid`](https://w3c.github.io/aria/#grid), or [`treegrid`](https://w3c.github.io/aria/#treegrid). See related [`aria-rowindex`](https://w3c.github.io/aria/#aria-rowindex) and [`aria-colspan`](https://w3c.github.io/aria/#aria-colspan).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-rowspan"
   },
   "aria-selected": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) the current \"selected\" [state](https://w3c.github.io/aria/#dfn-state) of various [widgets](https://w3c.github.io/aria/#dfn-widget). See related [`aria-checked`](https://w3c.github.io/aria/#aria-checked) and [`aria-pressed`](https://w3c.github.io/aria/#aria-pressed).",
     "typeDescription": "[true/false/undefined](https://w3c.github.io/aria/#valuetype_true-false-undefined)",
-    "type": "string",
+    "type": "\"false\" | \"true\" | \"undefined\"",
+    "keywords": [
+      "false",
+      "true",
+      "undefined"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-selected"
   },
   "aria-setsize": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related [`aria-posinset`](https://w3c.github.io/aria/#aria-posinset).",
     "typeDescription": "[integer](https://w3c.github.io/aria/#valuetype_integer)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-setsize"
   },
   "aria-sort": {
     "description": "[Indicates](https://w3c.github.io/aria/#dfn-indicates) if items in a table or grid are sorted in ascending or descending order.",
     "typeDescription": "[token](https://w3c.github.io/aria/#valuetype_token)",
-    "type": "string",
+    "type": "\"ascending\" | \"descending\" | \"none\" | \"other\"",
+    "keywords": [
+      "ascending",
+      "descending",
+      "none",
+      "other"
+    ],
     "specLink": "https://w3c.github.io/aria/#aria-sort"
   },
   "aria-valuemax": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the maximum allowed value for a range [widget](https://w3c.github.io/aria/#dfn-widget).",
     "typeDescription": "[number](https://w3c.github.io/aria/#valuetype_number)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-valuemax"
   },
   "aria-valuemin": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the minimum allowed value for a range [widget](https://w3c.github.io/aria/#dfn-widget).",
     "typeDescription": "[number](https://w3c.github.io/aria/#valuetype_number)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-valuemin"
   },
   "aria-valuenow": {
     "description": "[Defines](https://w3c.github.io/aria/#dfn-defines) the current value for a range [widget](https://w3c.github.io/aria/#dfn-widget). See related [`aria-valuetext`](https://w3c.github.io/aria/#aria-valuetext).",
     "typeDescription": "[number](https://w3c.github.io/aria/#valuetype_number)",
-    "type": "number | string",
+    "type": "number | `${number}`",
     "specLink": "https://w3c.github.io/aria/#aria-valuenow"
   },
   "aria-valuetext": {
