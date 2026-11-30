@@ -24,6 +24,13 @@ jobs:
       - name: Run build
         run: npm run build
 
+      # Data that changed is a patch release, through the Version Packages pull request (see publish.yml)
+      - name: Add a changeset
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            printf -- '---\n"html-info": patch\n---\n\nRefresh the data scraped from the specs\n' > .changeset/refresh-scraped-data.md
+          fi
+
       - name: Create or update PR
         uses: peter-evans/create-pull-request@v8
         with:

@@ -40,7 +40,9 @@
   "scripts": {
     "build": "node ./build/index.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --project test && tsc --project test/tsconfig.extending.json"
+    "typecheck": "tsc --project test && tsc --project test/tsconfig.extending.json",
+    "changeset:version": "changeset version",
+    "changeset:publish": "npm test && npm run typecheck && changeset publish"
   },
   "peerDependencies": {
     "typescript": ">=7.0"
