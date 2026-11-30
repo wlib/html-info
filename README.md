@@ -119,7 +119,7 @@ declare module 'html-info' {
 
 `npm run build` scrapes the specs into `built/`, `npm test` tests it (vitest, with fast-check for properties), and `npm run typecheck` runs the type tests. CI tests the committed `built/` on every push and pull request, while a daily workflow opens a pull request with the latest scraped data, after which it runs the tests itself (pull requests opened by workflows don't trigger CI).
 
-A change worth a release gets a changeset (`npx changeset`), and `npx changeset version` turns them into the next version and its changelog entry. Pushing a `v*` tag matching `package.json`'s version publishes to npm with provenance, through [trusted publishing](https://docs.npmjs.com/trusted-publishers). It needs a trusted publisher on npmjs.com, under the package's settings: GitHub Actions, user `wlib`, repository `html-info`, workflow `publish.yml`.
+A change worth a release gets a changeset (`npx changeset`), and the daily workflow adds one when the data changes. While any are pending on `main`, a "Version Packages" pull request holds the next version and its changelog entry, and merging it publishes to npm with provenance, through [trusted publishing](https://docs.npmjs.com/trusted-publishers), and tags the release. It needs a trusted publisher on npmjs.com, under the package's settings: GitHub Actions, user `wlib`, repository `html-info`, workflow `publish.yml`.
 
 ## License Info
 
